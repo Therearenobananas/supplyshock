@@ -90,9 +90,9 @@
       </form>
 
       <div class="sent" id="sent" hidden>
-        <h3>Request received</h3>
-        <p>Thank you. We reply within one business day, usually sooner, from a real address you can reply to.</p>
-        <p class="small">If you do not hear back, check your spam folder, then email us directly at <a id="sent-email" href="#">the address on the contact line</a>.</p>
+        <h3>One last step</h3>
+        <p>Your email app should have opened with the request already written. Send it, and we reply within one business day.</p>
+        <p class="small">If nothing opened, email <a id="sent-email" href="#">the address on the contact line</a> with your name, company and what you would like us to look at.</p>
       </div>
     </div>
 
@@ -115,7 +115,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 (function () {
   var cfg = window.SITE_CONFIG;
@@ -124,17 +124,24 @@
   var button = document.getElementById("submit-btn");
   var sent = document.getElementById("sent");
   var inbox = (cfg.demoInbox || "").trim();
+  var endpoint = (cfg.formspreeId || "").trim()
+    ? "https://formspree.io/f/" + encodeURIComponent((cfg.formspreeId || "").trim())
+    : "";
   var mailLink = document.getElementById("mailto-link");
   var sentEmail = document.getElementById("sent-email");
 
-  var mailBody = function (data) {
-    return "Name: " + data.name + "\nEmail: " + data.email + "\nCompany: " + data.company +
-      "\nRole: " + (data.role || "") + "\n\n" + (data.message || "");
-  };
+  function compose(data) {
+    var subject = "Demo request: " + (data.company || data.name || "");
+    var body = "Name: " + data.name + "\n" +
+               "Work email: " + data.email + "\n" +
+               "Company: " + data.company + "\n" +
+               "Role: " + (data.role || "") + "\n\n" +
+               (data.message || "");
+    return "mailto:" + inbox + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
 
   if (inbox) {
-    mailLink.href = "mailto:" + inbox + "?subject=" + encodeURIComponent("Demo request") +
-      "&body=" + encodeURIComponent("Name:\nEmail:\nCompany:\nRole:\n\nWhat we would like help with:\n");
+    mailLink.href = "mailto:" + inbox + "?subject=" + encodeURIComponent("Demo request");
     mailLink.textContent = inbox;
     sentEmail.href = mailLink.href;
     sentEmail.textContent = inbox;
@@ -142,9 +149,8 @@
     mailLink.textContent = "us directly";
   }
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var data = {
+  function readForm() {
+    return {
       name: document.getElementById("name").value.trim(),
       email: document.getElementById("email").value.trim(),
       company: document.getElementById("company").value.trim(),
@@ -152,54 +158,67 @@
       message: document.getElementById("message").value.trim(),
       honey: form.querySelector("[name=_honey]").value
     };
+  }
 
+  function valid(data) {
     if (!data.name || !data.email || !data.company) {
       status.textContent = "Name, work email and company are needed so we can reply properly.";
       status.className = "form-note error";
-      return;
+      return false;
     }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
       status.textContent = "That email address does not look complete. Check it and try again.";
       status.className = "form-note error";
-      return;
+      return false;
     }
-    if (data.honey) { return; }
+    return true;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var data = readForm();
+    if (data.honey || !valid(data)) return;
 
     if (!inbox) {
-      status.textContent = "The request inbox is not connected yet. Use the email link beside the button.";
+      status.textContent = "The request inbox is not set yet. Add demoInbox in config.js.";
       status.className = "form-note error";
       return;
     }
 
+    // No backend configured: hand the request to the visitor's own email app,
+    // fully written, so nothing is lost and no third party holds the data.
+    if (!endpoint) {
+      window.location.href = compose(data);
+      form.hidden = true;
+      sent.hidden = false;
+      sent.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
     button.disabled = true;
-    button.textContent = "Sending…";
+    button.textContent = "Sending...";
     status.textContent = "";
     status.className = "form-note";
 
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(inbox), {
+    fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        name: data.name,
-        email: data.email,
-        company: data.company,
-        role: data.role,
-        message: data.message,
-        _subject: "Demo request: " + data.company,
-        _template: "table",
-        _captcha: "false"
+        name: data.name, email: data.email, company: data.company,
+        role: data.role, message: data.message,
+        _subject: "Demo request: " + data.company
       })
     }).then(function (response) {
-      if (!response.ok) throw new Error("bad status " + response.status);
+      if (!response.ok) throw new Error("status " + response.status);
       form.hidden = true;
       sent.hidden = false;
       sent.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function () {
       button.disabled = false;
       button.textContent = "Request a demo";
-      status.innerHTML = "We could not send that from your browser. Email it instead: " +
-        '<a href="mailto:' + inbox + "?subject=" + encodeURIComponent("Demo request: " + data.company) +
-        "&body=" + encodeURIComponent(mailBody(data)) + '">' + inbox + "</a>.";
+      window.location.href = compose(data);
+      status.innerHTML = "We could not send that automatically, so your email app should have opened with the request written. " +
+        'If it did not, email it to <a href="' + compose(data) + '">' + inbox + "</a>.";
       status.className = "form-note error";
     });
   });

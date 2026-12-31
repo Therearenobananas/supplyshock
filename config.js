@@ -9,6 +9,7 @@ window.SITE_CONFIG = {
   owner: "Joshua Budd",
   email: "joshua.d.budd@gmail.com",           // public contact line
   demoInbox: "joshua.d.budd@gmail.com",       // where demo requests are emailed
+  formspreeId: "",                            // optional: paste a Formspree form id to submit silently instead of opening the visitor's mail app
   demoUrl: "https://therearenobananas.github.io/supply-shock/",
   siteUrl: "https://therearenobananas.github.io/supplyshock/",
   turnaround: "five business days",
