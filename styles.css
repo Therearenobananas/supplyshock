@@ -419,3 +419,57 @@ footer.site { background: #080705; border-top: 1px solid var(--line); }
 .sent { background: rgba(214, 178, 92, 0.06); border-color: var(--line-strong); border-radius: 2px; }
 .or-email a { border-bottom-color: rgba(214, 178, 92, 0.5); }
 a { color: var(--accent); }
+
+/* ---- restraint pass: gold only where it earns its place ---- */
+section { padding: 116px 0; }
+section.tight { padding: 76px 0; }
+.hero { padding: 136px 0 108px; }
+
+section > .wrap > h2:before,
+section > .wrap-narrow > h2:before,
+section > .wrap > div > h2:before { display: none; }
+
+h1 { font-size: clamp(36px, 4.6vw, 58px); font-weight: 400; }
+h2 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 400; }
+.lede { font-size: clamp(17px, 1.4vw, 19px); color: var(--ink-soft); }
+
+.hero .eyebrow {
+  border-bottom: 0; padding-bottom: 0; color: var(--accent);
+  letter-spacing: 0.24em; font-size: 10.5px; margin-bottom: 30px;
+}
+
+.proof { padding: 64px 0; background: transparent; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.proof-grid .figure { font-size: clamp(26px, 2.8vw, 34px); font-weight: 400; }
+.proof-grid .label { color: var(--muted); font-size: 13.5px; }
+
+.card {
+  background: transparent; border: 0; border-top: 1px solid rgba(255,255,255,0.09);
+  border-radius: 0; padding: 26px 0 0;
+}
+.card:hover { transform: none; border-top-color: var(--line-strong); }
+.card h3 { font-size: 17px; font-weight: 500; }
+.card p { color: var(--muted); font-size: 14.5px; }
+.cards { gap: 0 56px; }
+
+.step { border-top: 1px solid rgba(255,255,255,0.09); }
+.step .num { color: var(--muted); font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; }
+
+ul.check li:before { content: "—"; color: var(--muted); font-size: 13px; top: 9px; }
+ul.clean li:before { color: var(--muted); }
+
+.plan { background: transparent; border: 1px solid rgba(255,255,255,0.08); border-radius: 0; }
+.plan.featured { background: transparent; border-color: var(--line-strong); box-shadow: none; }
+.plan .tag { color: var(--muted); }
+.plan .price { font-size: 40px; }
+
+.gallery figure { border: 1px solid rgba(255,255,255,0.08); border-radius: 0; }
+.gallery figcaption { background: transparent; border-top: 1px solid rgba(255,255,255,0.08); }
+
+details.faq { border-bottom: 1px solid rgba(255,255,255,0.08); }
+.callout { background: transparent; border: 0; border-left: 1px solid var(--accent); border-radius: 0; padding: 4px 0 4px 24px; }
+
+footer.site { background: transparent; border-top: 1px solid rgba(255,255,255,0.08); }
+
+/* the one gold gesture: a hairline under the hero, and the primary buttons */
+.hero { border-bottom: 1px solid var(--line); }
+nav.main a.cta { background: var(--accent); }
