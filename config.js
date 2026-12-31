@@ -7,7 +7,8 @@
 window.SITE_CONFIG = {
   brand: "Supply Shock",
   owner: "Joshua Budd",
-  email: "REPLACE_WITH_CONTACT_EMAIL",       // shown in the footer once set
+  email: "joshua.d.budd@gmail.com",           // public contact line
+  demoInbox: "joshua.d.budd@gmail.com",       // where demo requests are emailed
   demoUrl: "https://therearenobananas.github.io/supply-shock/",
   siteUrl: "https://therearenobananas.github.io/supplyshock/",
   turnaround: "five business days",

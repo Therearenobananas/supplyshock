@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a demo | Supply Shock</title>
+<meta name="description" content="Book a 20-minute demo of the supply chain risk model on your own products, routes and costs. Tell us about your business and we will reply within one business day.">
+<link rel="canonical" href="https://therearenobananas.github.io/supplyshock/demo.html">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Joshua Budd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supply Shock">
+<meta property="og:title" content="Book a demo | Supply Shock">
+<meta property="og:description" content="A 20-minute walk through the model on your own supply chain. Reply within one business day.">
+<meta property="og:url" content="https://therearenobananas.github.io/supplyshock/demo.html">
+<meta property="og:image" content="https://therearenobananas.github.io/supplyshock/assets/report-summary.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2308090b'/><text x='50' y='68' font-size='58' font-family='Georgia' fill='%23bcc8f2' text-anchor='middle'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Supply <span>Shock</span></a>
+    <nav class="main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="demo.html">Book a demo</a>
+      <a class="cta" href="subscribe.html">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<main class="demo-page">
+  <div class="wrap demo-grid">
+
+    <div class="demo-intro">
+      <h1 class="display">Book a demo</h1>
+      <p class="lede">Tell us about your business and the supply chain that keeps you up at night. We will show you what the model does with it.</p>
+
+      <div class="next">
+        <div class="next-label">What happens next</div>
+        <div class="next-item">We reply within one business day to set up a 20-minute call.</div>
+        <div class="next-item">On the call we walk through the model on your own products, factories and routes, and price one shock you name.</div>
+        <div class="next-item">If it is useful, you get the intake workbook and a report five business days after it comes back.</div>
+      </div>
+    </div>
+
+    <div class="demo-form">
+      <form id="demo-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <input id="role" name="role" type="text" autocomplete="organization-title" placeholder="Operations, finance, founder">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">What would you like to take off your team's plate? <span class="opt">(Optional)</span></label>
+          <textarea id="message" name="message" rows="6" placeholder="For example: we import furniture from Vietnam and China, everything lands at Vancouver, and a port strike would stop us dead."></textarea>
+        </div>
+
+        <!-- honeypot: hidden from people, filled by bots -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
+
+        <div class="form-actions">
+          <button class="btn" type="submit" id="submit-btn">Request a demo</button>
+          <span class="or-email">Or email <a id="mailto-link" href="#">us directly</a></span>
+        </div>
+
+        <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="sent" id="sent" hidden>
+        <h3>Request received</h3>
+        <p>Thank you. We reply within one business day, usually sooner, from a real address you can reply to.</p>
+        <p class="small">If you do not hear back, check your spam folder, then email us directly at <a id="sent-email" href="#">the address on the contact line</a>.</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:10px">Supply <span>Shock</span></div>
+      <p class="fine">Supply chain risk modelling for importers. Built and run by Joshua Budd.</p>
+    </div>
+    <div>
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="subscribe.html">Subscribe</a>
+      <p class="fine">© 2026 Joshua Budd</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var cfg = window.SITE_CONFIG;
+  var form = document.getElementById("demo-form");
+  var status = document.getElementById("form-status");
+  var button = document.getElementById("submit-btn");
+  var sent = document.getElementById("sent");
+  var inbox = (cfg.demoInbox || "").trim();
+  var mailLink = document.getElementById("mailto-link");
+  var sentEmail = document.getElementById("sent-email");
+
+  var mailBody = function (data) {
+    return "Name: " + data.name + "\nEmail: " + data.email + "\nCompany: " + data.company +
+      "\nRole: " + (data.role || "") + "\n\n" + (data.message || "");
+  };
+
+  if (inbox) {
+    mailLink.href = "mailto:" + inbox + "?subject=" + encodeURIComponent("Demo request") +
+      "&body=" + encodeURIComponent("Name:\nEmail:\nCompany:\nRole:\n\nWhat we would like help with:\n");
+    mailLink.textContent = inbox;
+    sentEmail.href = mailLink.href;
+    sentEmail.textContent = inbox;
+  } else {
+    mailLink.textContent = "us directly";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var data = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      company: document.getElementById("company").value.trim(),
+      role: document.getElementById("role").value.trim(),
+      message: document.getElementById("message").value.trim(),
+      honey: form.querySelector("[name=_honey]").value
+    };
+
+    if (!data.name || !data.email || !data.company) {
+      status.textContent = "Name, work email and company are needed so we can reply properly.";
+      status.className = "form-note error";
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
+      status.textContent = "That email address does not look complete. Check it and try again.";
+      status.className = "form-note error";
+      return;
+    }
+    if (data.honey) { return; }
+
+    if (!inbox) {
+      status.textContent = "The request inbox is not connected yet. Use the email link beside the button.";
+      status.className = "form-note error";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.textContent = "";
+    status.className = "form-note";
+
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(inbox), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        company: data.company,
+        role: data.role,
+        message: data.message,
+        _subject: "Demo request: " + data.company,
+        _template: "table",
+        _captcha: "false"
+      })
+    }).then(function (response) {
+      if (!response.ok) throw new Error("bad status " + response.status);
+      form.hidden = true;
+      sent.hidden = false;
+      sent.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {
+      button.disabled = false;
+      button.textContent = "Request a demo";
+      status.innerHTML = "We could not send that from your browser. Email it instead: " +
+        '<a href="mailto:' + inbox + "?subject=" + encodeURIComponent("Demo request: " + data.company) +
+        "&body=" + encodeURIComponent(mailBody(data)) + '">' + inbox + "</a>.";
+      status.className = "form-note error";
+    });
+  });
+})();
+</script>
+</body>
+</html>
