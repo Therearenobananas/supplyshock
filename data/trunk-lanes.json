@@ -1,0 +1,68 @@
+{
+  "name": "Trunk container lanes",
+  "note": "Trunk corridors, not a carrier's service. Waypoints follow the sailed route through the chokepoints, drawn from public port positions.",
+  "lanes": [
+    {
+      "id": "trans-pacific-north",
+      "name": "Trans-Pacific north",
+      "detail": "Shanghai and Ningbo to Los Angeles and Long Beach",
+      "waypoints": [[31.0,122.0],[29.0,127.0],[31.0,140.0],[36.0,165.0],[40.0,-175.0],[38.0,-150.0],[34.0,-125.0],[33.7,-118.2]],
+      "ports": ["Shanghai", "Ningbo", "Los Angeles", "Long Beach"]
+    },
+    {
+      "id": "trans-pacific-south",
+      "name": "Trans-Pacific south",
+      "detail": "Yantian and Hong Kong through the Luzon Strait to Los Angeles",
+      "waypoints": [[22.5,114.2],[20.5,119.0],[18.0,130.0],[15.0,150.0],[12.0,170.0],[15.0,-170.0],[20.0,-150.0],[28.0,-130.0],[33.7,-118.2]],
+      "ports": ["Yantian", "Hong Kong", "Los Angeles"]
+    },
+    {
+      "id": "asia-europe",
+      "name": "Asia to Europe via Suez",
+      "detail": "Shanghai and Singapore through Malacca, the Gulf of Aden, the Red Sea and Suez to Rotterdam",
+      "waypoints": [[31.0,122.0],[22.5,114.2],[10.0,110.0],[1.3,104.0],[1.3,99.0],[5.0,90.0],[7.0,78.0],[12.0,48.0],[12.6,43.3],[18.0,39.0],[27.0,34.5],[29.9,32.5],[33.0,26.0],[35.0,20.0],[36.0,10.0],[36.0,-5.6],[38.0,-9.5],[43.5,-9.5],[49.0,-5.0],[50.0,0.0],[51.9,4.0]],
+      "ports": ["Shanghai", "Singapore", "Port Klang", "Colombo", "Jebel Ali", "Suez", "Piraeus", "Rotterdam"]
+    },
+    {
+      "id": "trans-atlantic",
+      "name": "Trans-Atlantic",
+      "detail": "Rotterdam and Antwerp to New York",
+      "waypoints": [[51.9,4.0],[51.0,1.5],[49.8,-3.0],[48.0,-10.0],[45.0,-25.0],[42.0,-40.0],[40.5,-55.0],[40.5,-70.0],[40.6,-74.0]],
+      "ports": ["Rotterdam", "Antwerp", "New York"]
+    },
+    {
+      "id": "asia-us-east",
+      "name": "Asia to US East via Panama",
+      "detail": "Yantian across the Pacific, through the Panama Canal, up to New York",
+      "waypoints": [[22.5,114.2],[18.0,130.0],[12.0,160.0],[8.0,-170.0],[5.0,-150.0],[5.0,-120.0],[7.0,-100.0],[7.5,-80.0],[9.0,-79.6],[12.0,-78.0],[18.0,-75.0],[23.0,-73.0],[30.0,-70.0],[36.0,-68.0],[40.6,-74.0]],
+      "ports": ["Yantian", "Panama", "New York"]
+    },
+    {
+      "id": "middle-east-asia",
+      "name": "Middle East to Asia",
+      "detail": "Jebel Ali through Hormuz and across the Indian Ocean to Singapore",
+      "waypoints": [[25.0,55.1],[26.5,56.5],[24.0,60.0],[20.0,65.0],[12.0,72.0],[7.0,78.0],[5.5,90.0],[2.0,100.0],[1.3,104.0]],
+      "ports": ["Jebel Ali", "Colombo", "Singapore"]
+    }
+  ],
+  "ports": [
+    {"name": "Shanghai", "lat": 31.2, "lon": 121.5, "hub": true},
+    {"name": "Ningbo", "lat": 29.9, "lon": 121.6},
+    {"name": "Yantian", "lat": 22.6, "lon": 114.3, "hub": true},
+    {"name": "Hong Kong", "lat": 22.3, "lon": 114.2},
+    {"name": "Busan", "lat": 35.1, "lon": 129.0},
+    {"name": "Singapore", "lat": 1.29, "lon": 103.85, "hub": true},
+    {"name": "Port Klang", "lat": 3.0, "lon": 101.4},
+    {"name": "Colombo", "lat": 6.95, "lon": 79.85},
+    {"name": "Jebel Ali", "lat": 25.0, "lon": 55.06, "hub": true},
+    {"name": "Suez", "lat": 29.95, "lon": 32.55, "hub": true},
+    {"name": "Piraeus", "lat": 37.94, "lon": 23.63},
+    {"name": "Rotterdam", "lat": 51.95, "lon": 4.14, "hub": true},
+    {"name": "Antwerp", "lat": 51.26, "lon": 4.4},
+    {"name": "New York", "lat": 40.67, "lon": -74.04, "hub": true},
+    {"name": "Los Angeles", "lat": 33.74, "lon": -118.27, "hub": true},
+    {"name": "Long Beach", "lat": 33.75, "lon": -118.2},
+    {"name": "Panama", "lat": 9.08, "lon": -79.68, "hub": true}
+  ],
+  "fire_watch": ["Shanghai", "Singapore", "Rotterdam", "Los Angeles", "Jebel Ali", "Busan", "Panama", "Piraeus"]
+}

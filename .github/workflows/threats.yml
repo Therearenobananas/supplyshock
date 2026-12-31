@@ -1,0 +1,38 @@
+name: Refresh the live lane risk layer
+
+# Pulls GDACS disaster alerts, NASA fire detections and the news queries,
+# scores them against the trunk lanes, and commits threats.json. The homepage
+# reads that file, so nothing is fetched from a third party while a visitor is
+# looking at the map.
+
+on:
+  schedule:
+    - cron: "23 5,17 * * *"   # twice a day, off the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Refresh the threat layer
+        env:
+          FIRMS_MAP_KEY: ${{ vars.FIRMS_MAP_KEY }}
+        run: python3 tools/refresh_threats.py --lanes data/trunk-lanes.json --out threats.json
+      - name: Commit if it changed
+        run: |
+          git config user.name "Joshua Budd"
+          git config user.email "joshua.d.budd@gmail.com"
+          git add threats.json
+          if git diff --cached --quiet; then
+            echo "No change to the live layer."
+          else
+            git commit -m "Refresh the live lane risk layer"
+            git push
+          fi

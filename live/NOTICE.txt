@@ -1,0 +1,3 @@
+leaflet 1.9.4 (BSD-2-Clause), vendored so the map loads with no third-party requests
+land.js: Natural Earth 1:110m land, public domain, simplified
+docs/land.json removed
