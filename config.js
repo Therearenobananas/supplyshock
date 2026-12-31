@@ -16,13 +16,13 @@ window.SITE_CONFIG = {
   plans: {
     review: {
       name: "Shock Review",
-      price: 2900,
+      price: 1450,
       cadence: "one-off",
       paymentLink: ""                        // paste the payment link here
     },
     monitor: {
       name: "Risk Monitor",
-      price: 1450,
+      price: 725,
       cadence: "per month",
       paymentLink: ""                        // paste the payment link here
     }
