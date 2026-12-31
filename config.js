@@ -9,7 +9,8 @@ window.SITE_CONFIG = {
   owner: "Joshua Budd",
   email: "joshua.d.budd@gmail.com",           // public contact line
   demoInbox: "joshua.d.budd@gmail.com",       // where demo requests are emailed
-  formspreeId: "",                            // optional: paste a Formspree form id to submit silently instead of opening the visitor's mail app
+  web3formsKey: "08ab18f0-661c-46f8-898a-cad2cda77ac7",  // free form backend (Web3Forms). Public key, safe in page code. Clear it and the form falls back to opening the visitor's mail app.
+  formspreeId: "",                            // optional alternative: a Formspree form id does the same job
   demoUrl: "https://therearenobananas.github.io/supply-shock/",
   siteUrl: "https://therearenobananas.github.io/supplyshock/",
   turnaround: "five business days",

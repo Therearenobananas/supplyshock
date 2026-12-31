@@ -90,9 +90,9 @@
       </form>
 
       <div class="sent" id="sent" hidden>
-        <h3>One last step</h3>
-        <p>Your email app should have opened with the request already written. Send it, and we reply within one business day.</p>
-        <p class="small">If nothing opened, email <a id="sent-email" href="#">the address on the contact line</a> with your name, company and what you would like us to look at.</p>
+        <h3 id="sent-title">One last step</h3>
+        <p id="sent-body">Your email app should have opened with the request already written. Send it, and we reply within one business day.</p>
+        <p class="small" id="sent-alt">If nothing opened, email <a id="sent-email" href="#">the address on the contact line</a> with your name, company and what you would like us to look at.</p>
       </div>
     </div>
 
@@ -115,7 +115,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
 (function () {
   var cfg = window.SITE_CONFIG;
@@ -123,10 +123,15 @@
   var status = document.getElementById("form-status");
   var button = document.getElementById("submit-btn");
   var sent = document.getElementById("sent");
+  var sentTitle = document.getElementById("sent-title");
+  var sentBody = document.getElementById("sent-body");
+  var sentAlt = document.getElementById("sent-alt");
   var inbox = (cfg.demoInbox || "").trim();
-  var endpoint = (cfg.formspreeId || "").trim()
-    ? "https://formspree.io/f/" + encodeURIComponent((cfg.formspreeId || "").trim())
-    : "";
+  var w3fKey = (cfg.web3formsKey || "").trim();
+  var fsId = (cfg.formspreeId || "").trim();
+  var endpoint = w3fKey
+    ? "https://api.web3forms.com/submit"
+    : (fsId ? "https://formspree.io/f/" + encodeURIComponent(fsId) : "");
   var mailLink = document.getElementById("mailto-link");
   var sentEmail = document.getElementById("sent-email");
 
@@ -174,6 +179,42 @@
     return true;
   }
 
+  function body(data) {
+    if (w3fKey) {
+      return {
+        access_key: w3fKey,
+        subject: "Demo request: " + data.company,
+        from_name: "Supply Shock demo form",
+        name: data.name,
+        email: data.email,
+        company: data.company,
+        role: data.role,
+        message: data.message,
+        botcheck: false
+      };
+    }
+    return {
+      name: data.name, email: data.email, company: data.company,
+      role: data.role, message: data.message,
+      _subject: "Demo request: " + data.company
+    };
+  }
+
+  function showSent(mailtoOpened) {
+    form.hidden = true;
+    if (mailtoOpened) {
+      sentTitle.textContent = "One last step";
+      sentBody.textContent = "Your email app should have opened with the request already written. Send it, and we reply within one business day.";
+      sentAlt.hidden = false;
+    } else {
+      sentTitle.textContent = "Request received";
+      sentBody.textContent = "It is in our inbox. We reply within one business day, to the email you gave us.";
+      sentAlt.hidden = true;
+    }
+    sent.hidden = false;
+    sent.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var data = readForm();
@@ -189,9 +230,7 @@
     // fully written, so nothing is lost and no third party holds the data.
     if (!endpoint) {
       window.location.href = compose(data);
-      form.hidden = true;
-      sent.hidden = false;
-      sent.scrollIntoView({ behavior: "smooth", block: "center" });
+      showSent(true);
       return;
     }
 
@@ -203,16 +242,13 @@
     fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        name: data.name, email: data.email, company: data.company,
-        role: data.role, message: data.message,
-        _subject: "Demo request: " + data.company
-      })
+      body: JSON.stringify(body(data))
     }).then(function (response) {
-      if (!response.ok) throw new Error("status " + response.status);
-      form.hidden = true;
-      sent.hidden = false;
-      sent.scrollIntoView({ behavior: "smooth", block: "center" });
+      return response.json().catch(function () { return {}; }).then(function (payload) {
+        if (!response.ok || payload.success === false) throw new Error("send failed");
+        button.textContent = "Request a demo";
+        showSent(false);
+      });
     }).catch(function () {
       button.disabled = false;
       button.textContent = "Request a demo";
