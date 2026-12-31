@@ -212,10 +212,15 @@ window.SSMap = (function () {
             }).addTo(routeGroup);
           }
 
-          line.bindTooltip(lane.tip || (lane.name + " · " + lane.band + " risk"), { sticky: true, className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
-          line.on("click", function () { if (onLane) onLane(lane); });
-          line.on("mouseover", function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
-          line.on("mouseout", function () { line.setStyle({ weight: weight, opacity: fallback ? 0.55 : 0.95 }); });
+          // a drawn lane is only a couple of pixels wide, so a finger or a
+          // cursor easily misses it: this invisible band is the real target
+          var hit = L.polyline(path, {
+            pane: "routes", color: "#000000", opacity: 0, weight: 20, interactive: true
+          }).addTo(routeGroup);
+          hit.bindTooltip(lane.tip || (lane.name + " · " + lane.band + " risk"), { sticky: true, className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
+          hit.on("click", function () { if (onLane) onLane(lane); });
+          hit.on("mouseover", function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
+          hit.on("mouseout", function () { line.setStyle({ weight: weight, opacity: fallback ? 0.55 : 0.95 }); });
           lane._line = line;
           var boxPts = path.slice();
           if (lane.rail) {
