@@ -550,3 +550,37 @@ section .wrap > h2:after, section .wrap-narrow > h2:after {
 .proof-grid .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5; }
 
 footer.site .brand { font-size: 18px; }
+
+/* hero without the panel: one column, more air */
+.hero-grid-solo { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.hero-grid-solo h1 { max-width: 24ch; }
+.hero-grid-solo .lede { max-width: 52ch; }
+
+/* ---- implementation flowmap: a week-by-week rail, our own language ---- */
+.flow { margin-top: 56px; }
+.flow-head {
+  display: grid; grid-template-columns: 132px 1fr; gap: 32px; align-items: baseline;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line-strong);
+}
+.flow-head .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.flow-head .v { font-size: 14px; color: var(--muted); }
+.flow-step { display: grid; grid-template-columns: 132px 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.07); position: relative; }
+.flow-step:before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(214, 178, 92, 0.18);
+}
+.flow-when { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); padding-left: 22px; position: relative; }
+.flow-when:before {
+  content: ""; position: absolute; left: -3px; top: 6px; width: 7px; height: 7px; background: var(--bg);
+  border: 1px solid var(--accent); transform: rotate(45deg);
+}
+.flow-body h3 { font-size: 19px; margin-bottom: 6px; }
+.flow-body p { margin: 0 0 10px; color: var(--ink-soft); font-size: 15.5px; }
+.flow-out { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.flow-out b { color: var(--ink); font-weight: 600; }
+.flow-note { margin-top: 28px; font-size: 14.5px; color: var(--muted); max-width: 62ch; }
+@media (max-width: 760px) {
+  .flow-head, .flow-step { grid-template-columns: 1fr; gap: 8px; }
+  .flow-step:before { display: none; }
+  .flow-when { padding-left: 0; }
+  .flow-when:before { display: none; }
+}
