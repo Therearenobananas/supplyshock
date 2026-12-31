@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-30T23:49:55-05:00",
+ "generated_at": "2026-12-31T04:58:14+00:00",
  "index": {
-  "value": 55,
+  "value": 56,
   "band": "Elevated",
   "counts": {
    "High": 2,
    "Elevated": 2,
-   "Moderate": 4,
+   "Moderate": 5,
    "Low": 4
   },
-  "events": 12,
+  "events": 13,
   "by_category": {
    "environmental": 5,
-   "political": 5,
+   "political": 6,
    "economic": 2
   }
  },
@@ -80,15 +80,15 @@
    "counts": {
     "High": 1,
     "Elevated": 1,
-    "Moderate": 2,
+    "Moderate": 3,
     "Low": 3
    },
    "by_category": {
     "environmental": 4,
-    "political": 2,
+    "political": 3,
     "economic": 1
    },
-   "events": 7
+   "events": 8
   },
   {
    "id": "trans-atlantic",
@@ -147,7 +147,7 @@
  ],
  "threats": [
   {
-   "id": "news-202792473879",
+   "id": "news-110427275266",
    "source": "Kuehne+Nagel",
    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUTZuOWE1ZEFaUmlqQnc5YU1uUjk5WGllR0w1NzJfbkNWSnYwbDZWMGkwRzZtNVJlQlJiV2k5RnJGWjBSNy1XWWtwQXRBLTFZSVEzZXU5S2haOFdpaGswSkJiMi1xWnRSVjVnd2dwZVNNZ1Z0MUtLY0tfUFRBRkRmMV83V1J4YnhJZGFvYXR3?oc=5",
    "date": "2026-12-25",
@@ -170,7 +170,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-739579883247",
+   "id": "news-819489967785",
    "source": "ClashReport",
    "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaWEzNkQ5SU1vMm5tUXBtcUxCVHM1cmN1WnFvQmc3a29LeW4xaFRxQmRJdDBCNFVyQndyMm9oRFlzbHNaWll5SGtmakMxQkpHdGZpUk1IZEc5eXQ2R1RDaWpUV3pzX0NFRkF0SXJTT1JjSHBrRTEtQXp5REFORWVIWGRGRTZUNEh1czdGVElmSXBoYktXMmxYUDRmZlZoWk5rU1dZR1FYeXRHOU80a1dKTnFtTEE2UQ?oc=5",
    "date": "2026-12-17",
@@ -193,7 +193,7 @@
    "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
   },
   {
-   "id": "news-302860723943",
+   "id": "news-426360354991",
    "source": "Ship & Bunker",
    "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcldtbkhNbDQ3Vnl6QV9UX3AweVQ5OTVBZzZCWjRUNDIxcGMwUnJNM0xZUHBFaHNxbTRFSUtRZ0dIMlZBUmF4SzVxQ0M0NnVFZTkxOVlZWmpfN0RCOHBCbzJMV3AzdmwzclEzSmxnUFZhanZmY3p3VFJLYW1zdWFzdDdJUTk0MDlzTUM0VkczZmRNcDJldXp3cnE4dTdadlNxRzQ4dUNZY2RVWDhVVXRUMGZ5cmxzdlNNRVBlNVVfNFJqZVVvWWhsZG5pM0wxUThpX0E?oc=5",
    "date": "2026-12-10",
@@ -216,7 +216,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-332446786845",
+   "id": "news-250760287085",
    "source": "Trendsnafrica",
    "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUDFsZFpfOWl2YVFsb3BMd294QWhSdGNVSEZvVEptS2pnLVRxa1g4encyOXBtanh6RE5jLW1xSEU3Z2lrZ09oekI5ajdLemF5eDRsMHJJY0NsMm1EUFBxX0hvbkp6UmQxTE5FMnFhSk9TeGNETkdoUUI2R2ZNVmJoSUVXd3JSRHA5Vm43YWgzSDNKVEV6TXc2V1VaWFdDXzAxc1Q2M2o1SFR1d29fOGJYMkRYTEg1RTZqWjB5MGlzZmp1TVhraG9uNno0bkNOdHVt0gHYAUFVX3lxTE1xdndPRDVVWUhVVUxJUjJLVnoxYzF4eDcydmttN0JYY3JNZTk4Vmw5X3JqN2Flc3dGd3hPNU50Mmx2QzVPM1ZvOXhTTzZSWDdRTWY3MWNYckFEd1lfZ1FzQ244QWx6Ri1VQmVBWlVRcEdOVWRzcVlSRnI5OE1NaXhIOURxdENya29EZkxiZ3B1U1VweXd5Y09SYmo5LWwyRVJFMEtmQ25DQTRwUzRCZms2SlNOYVlmcUxDeU51RXdITHViWlZxQjNjZk15bmJDV0RsMm9WSVlxeQ?oc=5",
    "date": "2026-12-16",
@@ -239,7 +239,30 @@
    "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
   },
   {
-   "id": "news-472487806671",
+   "id": "news-582201562829",
+   "source": "Hellenic Shipping News",
+   "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUzY0TmxlUUptZkE1WFlob3hTNC1kWlVONnh5Y0U3Vmt5OUZnMC1zV0NqdFY5MnNwSExnMU9ZM1NGcVNoRFM5ejFKT1ZJTGlPZGZjZC1YQXhqbWw2SEd4N2hVRkFjMFlDOHJPSlJZdzhSSUZISFpjck1BeU14d2QyaUNNWUJtZDJWZFMzM096TjVYa3R1S0FMeW5pcVlNWEE?oc=5",
+   "date": "2026-12-30",
+   "updated": "2026-12-30",
+   "kind": "sanctions or export controls",
+   "category": "political",
+   "title": "China export policy to steer global fertilizer trade in 2027",
+   "place": "China",
+   "lat": 35.0,
+   "lon": 105.0,
+   "lane": "asia-europe",
+   "lane_name": "Asia to Europe via Suez",
+   "lane_km": 1585,
+   "port": "Shanghai",
+   "port_km": 1592,
+   "alert": "reported",
+   "score": 26.2,
+   "level": "Moderate",
+   "basis": "Reported by Hellenic Shipping News on 2026-12-30: a sanctions or export controls story naming China, which sits 1585 km from the Asia to Europe via Suez lane and 1592 km from Shanghai. This is a news report, not an official alert.",
+   "mitigation": "Sanctions change what can legally move and who can carry it. Check the goods and the counterparty against the current list before the next booking, and keep the paperwork for the shipment you already have at sea."
+  },
+  {
+   "id": "news-474310922557",
    "source": "Business Upturn",
    "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNa00yTF9FaVlmSVEzN0JSR000ZWFqS2NTMFB6ZFptZUZKX1hmX1NPcWVkSmdnWmdDaWUzemkxc0JLNHFjUkpIWTdYd2Eya3ltVjF4TWpLT1pFOGk3Z3pNaG5nVnVrWW4wUG5sM29tOWN4T1ZaM0czQ2luZ1ZPZktpR3hOSVZMZjMzekZhUnBlcTJMSXJYNzlZTlltdEZXdlU4VVo4eEQ1ODZXMFhKcFllbUlHMDRIM19CSmlHekktbVV2NVdNN1lwd3dyWDJFQnM?oc=5",
    "date": "2026-12-29",
@@ -308,7 +331,7 @@
    "category": "environmental"
   },
   {
-   "id": "news-222210867223",
+   "id": "news-211364552721",
    "source": "Riviera Maritime Media",
    "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWW9ObzdwYmoyaDB0NjAta1pHZzM4NVZJOTJvNDRfUVJCX1FiM2JMOVQzX0k4TENadUNPQzgxNmpZcW5JTUJLQXFJM05kWWkwZXV3M0p3S3RZZnVnMGo1YXdxdGdDWGN3RXk0UWdTbEI2ZlBtWXFGNVgyemF3NGhsbW1NX0pKWXpwUlBtQVE4UGZiN2FOZG5GSHNzaGd2a09aUVJ2bDFxWW8wWGU3TFlNdHREdm1PUQ?oc=5",
    "date": "2026-12-11",
@@ -331,7 +354,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-440710575267",
+   "id": "news-893507824488",
    "source": "The Loadstar",
    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaDItdHJrMkpjaWFFVVNsNHB3eWszb2prTU9vTWs1MVEzQm9RcG9OSjZvMmtqUl94OHZleDVlcFh2VTlxRUNua3drTy04ZHBWUTRCMmh6dV9QRWQtWVFoZ2Y4YXQ1NDRHT1NOYUUyYko2SFd1RWFBc3dXbW5nZ2JXMXpUbHFnRE5kTGlRUkVCVmdmQQ?oc=5",
    "date": "2026-12-18",
