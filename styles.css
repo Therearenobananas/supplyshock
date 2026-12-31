@@ -591,7 +591,7 @@ section.live { padding: 72px 0 84px; border-top: 1px solid var(--line); backgrou
 .live-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; margin-bottom: 14px; }
 .live-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0; border: 1px solid var(--line); background: #0b0a08; }
 .live-map { height: 400px; background: #0f0d0a; }
-.live-panel { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; max-height: 400px; overflow: hidden; }
+.live-panel { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; max-height: 400px; overflow-y: auto; }
 .live-index { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
 .live-index-num { font-family: var(--serif); font-size: 46px; line-height: 1; color: var(--ink); }
 .live-index-label { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
@@ -661,7 +661,7 @@ section.live { padding: 72px 0 84px; border-top: 1px solid var(--line); backgrou
   100% { opacity: 0; }
 }
 
-.live-detail { position: relative; padding: 16px 18px 18px; border-bottom: 1px solid var(--line); max-height: 210px; overflow-y: auto; background: #14110d; }
+.live-detail { position: relative; padding: 16px 18px 18px; border-bottom: 1px solid var(--line); max-height: 232px; overflow-y: auto; background: #14110d; flex: 0 0 auto; }
 .live-detail[hidden] { display: none; }
 .live-detail-band { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
 .live-detail-title { font-family: var(--serif); font-size: 15.5px; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }

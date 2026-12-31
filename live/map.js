@@ -213,8 +213,7 @@ window.SSMap = (function () {
           }
 
           line.bindTooltip(lane.tip || (lane.name + " · " + lane.band + " risk"), { sticky: true, className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
-          if (lane.popup) line.bindPopup(lane.popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 300,
-            maxHeight: 240, autoPan: true, autoPanPadding: [22, 22] });
+          line.on("click", function () { if (onLane) onLane(lane); });
           line.on("mouseover", function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
           line.on("mouseout", function () { line.setStyle({ weight: weight, opacity: fallback ? 0.55 : 0.95 }); });
           lane._line = line;
@@ -247,6 +246,7 @@ window.SSMap = (function () {
     var CATEGORY_COLORS = { environmental: "#6fae9a", political: "#c2483b", economic: "#d6b25c" };
 
     var onThreat = null;
+    var onLane = null;
 
     function setThreats(threats) {
       threatGroup.clearLayers();
@@ -287,7 +287,8 @@ window.SSMap = (function () {
     map.on("zoomend", toggleLabels);
 
     return { map: map, draw: draw, focus: focus, setThreats: setThreats, palette: pal,
-      setThreatHandler: function (fn) { onThreat = fn; } };
+      setThreatHandler: function (fn) { onThreat = fn; },
+      setLaneHandler: function (fn) { onLane = fn; } };
   }
 
   return { create: Map, colors: COLORS, threatColors: { High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#8a8172" },

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Supply Chain Risk Analysis for Importers | Supply Shock</title>
+<meta name="description" content="Find out what a port strike, a tariff change or a factory failure would cost your importing business, and which fix pays for itself. A modelled risk review in five business days, every number sourced.">
+<link rel="canonical" href="https://therearenobananas.github.io/supplyshock/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Joshua Budd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supply Shock">
+<meta property="og:title" content="Supply Chain Risk Analysis for Importers | Supply Shock">
+<meta property="og:description" content="What a port strike, a tariff change or a factory failure would cost you, and which fix pays for itself. Modelled review in five business days.">
+<meta property="og:url" content="https://therearenobananas.github.io/supplyshock/">
+<meta property="og:image" content="https://therearenobananas.github.io/supplyshock/assets/report-summary.png">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supply Chain Risk Analysis for Importers | Supply Shock">
+<meta name="twitter:description" content="What a port strike, a tariff change or a factory failure would cost you, and which fix pays for itself.">
+<meta name="twitter:image" content="https://therearenobananas.github.io/supplyshock/assets/report-summary.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="live/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Supply Shock",
+  "url": "https://therearenobananas.github.io/supplyshock/",
+  "founder": { "@type": "Person", "name": "Joshua Budd" },
+  "description": "Supply chain risk modelling and cost analysis for importers.",
+  "areaServed": "CA"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Supply Shock Risk Review",
+  "description": "A modelled review of what port strikes, tariff changes and supplier failures would cost an importing business, with ranked fixes and a sourced assumption ledger.",
+  "brand": { "@type": "Brand", "name": "Supply Shock" },
+  "image": "https://therearenobananas.github.io/supplyshock/assets/report-summary.png",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Shock Review",
+      "price": "1450",
+      "priceCurrency": "CAD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://therearenobananas.github.io/supplyshock/pricing.html"
+    },
+    {
+      "@type": "Offer",
+      "name": "Risk Monitor",
+      "price": "725",
+      "priceCurrency": "CAD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://therearenobananas.github.io/supplyshock/pricing.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a supply chain risk review?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A model of your own importing business: your products, factories, routes, stock and costs, run against the shocks you are worried about, such as a port strike, a tariff change or a factory fire. You get the cost of each shock in dollars and a ranked list of fixes with what each one returns after its own cost." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Five business days from a complete intake workbook. The workbook is a spreadsheet with five tabs: products, factories, shipping routes, stock and the shocks you are worried about." }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the numbers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your own costs, prices, volumes and lead times are exact, because they come from your invoices and records. Anything we estimate is labelled, with the public source and the date we read it, or the reasoning written out. Every estimate can be replaced with your own quote and the whole review is rerun." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I do not have all the data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Send what you have. Missing figures are filled with a clearly marked estimate and flagged in the ledger so you can see exactly which ones they are and replace them later." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The intake is a spreadsheet and the report is a PDF. There is nothing to install and no account to manage beyond the subscription itself." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see an example first?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A full sample review for a fictional furniture importer is on the sample report page, and an interactive demo lets you run the model yourself on five scenarios." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Supply Shock"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="3" fill="currentColor"/><circle cx="16" cy="15" r="9.4" fill="none" stroke="#0a0907" stroke-width="2.1"/><path d="M9.4 19.4l3.9-4.9 2.7 2.5 3.7-4.7" fill="none" stroke="#0a0907" stroke-width="2.4" stroke-linecap="square"/><circle cx="20.2" cy="11.1" r="2.1" fill="#0a0907"/></svg>Supply <span>Shock</span></a>
+    <nav class="main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="demo.html">Book a demo</a>
+      <a class="cta" href="subscribe.html">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid hero-grid-solo">
+    <div class="hero-copy">
+      <div class="eyebrow">Supply chain risk, priced</div>
+      <h1>What a port strike, a tariff change or a factory failure would <em>cost you</em>, before it happens.</h1>
+      <p class="lede">Send us your products, factories, routes and costs. We model your supply chain week by week, price the shocks you are worried about in dollars, and rank the fixes by what they return after their own cost.</p>
+      <div class="hero-actions">
+        <a class="btn" href="demo.html">Book a demo</a>
+        <a class="btn ghost" href="sample-report.html">Read a sample report</a>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+
+<section class="live" id="live">
+  <div class="wrap">
+    <div class="live-head">
+      <div class="eyebrow">Live, from the sources</div>
+      <h2>The world's trunk shipping lanes, and what is threatening them right now</h2>
+      <p class="lede">Every container on the six trunk corridors is exposed to something. This is the current pull of disaster alerts and news-reported political and economic threats, scored against the lanes, with the source and date on every marker.</p>
+    </div>
+    <div class="live-grid">
+      <div class="live-map" id="live-map" aria-label="World map of trunk shipping lanes and live threats"></div>
+      <aside class="live-panel">
+        <div class="live-detail" id="live-detail" hidden></div>
+        <div class="live-index">
+          <span class="live-index-num" id="live-index">--</span>
+          <span class="live-index-label">Lane risk index <b id="live-index-band">loading</b></span>
+        </div>
+        <p class="live-sum" id="live-sum">Averages the five highest-scoring live events. Hover a lane or a marker for what it is, tap on a phone.</p>
+        <div class="live-counts" id="live-counts"></div>
+        <ul class="live-list" id="live-list"></ul>
+        <div class="live-standing" id="live-standing"></div>
+        <ul class="live-lanes" id="live-lanes"></ul>
+      </aside>
+    </div>
+    <div class="live-foot">
+      <p class="live-note">Sources: GDACS (the UN and EU disaster alert feed) and NASA FIRMS for environmental events; News feeds (Bing News) for political and economic reporting, each record carrying its outlet, date and a link to the article. Levels are scored from the hazard, the alert level or the report, and how close it sits to a lane or a port. Refreshed twice a day. A news-reported threat is a report, not a verified event.</p>
+      <div>
+        <div class="live-legend">
+          <span><i style="background:#6fae9a"></i>Environmental</span>
+          <span><i style="background:#c2483b"></i>Political</span>
+          <span><i style="background:#d6b25c"></i>Economic</span>
+        </div>
+        <div class="live-stamp">Last pull <span id="live-stamp">loading</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Built for the businesses that carry the risk</h2>
+    <p class="lede" style="max-width:720px">If you import finished goods and sell them here, one blocked port or one duty change moves straight from your supplier to your cash. Most companies find out what it costs after it has happened.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Furniture and home goods</h3>
+        <p>Long lead times, bulky containers, a handful of factories. A six week port closure is a quarter of your season.</p>
+      </div>
+      <div class="card">
+        <h3>Food and beverage importers</h3>
+        <p>Perishable stock and shelf-life limits turn a shipping delay into a write-off, not just a late delivery.</p>
+      </div>
+      <div class="card">
+        <h3>Apparel and consumer products</h3>
+        <p>Seasonal buys that cannot be late, and duty exposure concentrated in one or two countries.</p>
+      </div>
+      <div class="card">
+        <h3>Industrial parts and equipment</h3>
+        <p>One factory, one route, and a customer who charges you for every day their line is down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede" style="max-width:680px">Three steps, no software to install, no new system for your team to learn.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Send your numbers</h3>
+        <p>A spreadsheet with your products, factories, routes, stock levels and the shocks you are worried about. Filled in from your own records in about an hour.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>We model it</h3>
+        <p>Your supply chain is rebuilt week by week: capacity, lead times, freight, duty, stock and the margin you lose on a sale you cannot fill. Each shock is run across 600 simulated years.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>You get the review</h3>
+        <p>A PDF report you can read in five minutes: what each shock costs, what it does to your service level and your profit, and the fixes ranked by return. Plus a ledger of every assumption.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What is in the report</h2>
+    <div class="gallery">
+      <figure>
+        <img src="assets/report-summary.png" alt="Page one of a sample supply chain risk review showing three shocks and their annual cost" loading="lazy" width="1400" height="1980">
+        <figcaption>The short version: what each shock costs a year, and the one fix that recovers most of it.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/report-shock.png" alt="A shock page showing cost of doing nothing, the bad year in ten, and what each product line loses" loading="lazy" width="1400" height="1980">
+        <figcaption>One page per shock: the cost of doing nothing, the bad year in ten, and what it does to each product line.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/report-financials.png" alt="A projected income statement comparing a normal year, a shock year and the shock year with the fix" loading="lazy" width="1400" height="1980">
+        <figcaption>A projected income statement and cash view for the year: normal, shocked, and shocked with the fix.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/report-cover.png" alt="Cover page of the sample supply chain risk review" loading="lazy" width="1400" height="1980">
+        <figcaption>Every dollar traces back to a source: your data, a named public source with a date, or a written estimate you can override.</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:26px"><a class="btn ghost" href="sample-report.html">See the full sample review</a></p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <h2>Try the model before you buy anything</h2>
+        <p>A working demo runs in your browser on a fictional company. Pick a scenario, change nothing, and watch the engine price the shock and rank the responses. It is the same model that produces the paid review, on a company that is not yours.</p>
+        <p><a class="btn" href="https://therearenobananas.github.io/supply-shock/" rel="noopener">Open the live demo</a></p>
+      </div>
+      <div class="callout" style="margin:0">
+        <p><strong>What the demo does not do:</strong> it uses the demo company's numbers. A paid review uses yours, and adds the assumption ledger, the financial projection and the ranked 90-day plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap-narrow">
+    <h2>Questions buyers ask</h2>
+
+    <details class="faq">
+      <summary>What is a supply chain risk review?</summary>
+      <p>A model of your own importing business, run against the shocks you are worried about. You get the cost of each shock in dollars and a ranked list of fixes with what each one returns after its own cost.</p>
+    </details>
+    <details class="faq">
+      <summary>How long does it take?</summary>
+      <p>Five business days from a complete intake workbook. The workbook has five tabs: products, factories, shipping routes, stock, and the shocks you are worried about.</p>
+    </details>
+    <details class="faq">
+      <summary>How accurate are the numbers?</summary>
+      <p>Your own costs, prices, volumes and lead times are exact, because they come from your records. Anything we estimate is labelled: either a named public source with the date we read it, or the reasoning written out. Every estimate can be replaced with your own quote and the whole review is rerun.</p>
+    </details>
+    <details class="faq">
+      <summary>What if I do not have all the data?</summary>
+      <p>Send what you have. Missing figures are filled with a clearly marked estimate, flagged in the ledger so you can see exactly which ones they are.</p>
+    </details>
+    <details class="faq">
+      <summary>Do I need to install anything?</summary>
+      <p>No. The intake is a spreadsheet and the report is a PDF. Nothing to install, no account to manage beyond the subscription.</p>
+    </details>
+    <details class="faq">
+      <summary>Can I see an example first?</summary>
+      <p>Yes. <a href="sample-report.html">A full sample review</a> for a fictional furniture importer, and <a href="https://therearenobananas.github.io/supply-shock/" rel="noopener">an interactive demo</a> you can run yourself.</p>
+    </details>
+  </div>
+</section>
+
+<section class="alt tight">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <div>
+      <h2 style="margin-bottom:6px">Start with one review</h2>
+      <p style="margin:0">No contract, no setup, one report with your own numbers in it.</p>
+    </div>
+    <a class="btn" href="demo.html">Book a demo</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:10px"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="3" fill="currentColor"/><path d="M16 4.6c-4.9 0-8.9 3.9-8.9 8.8 0 6.2 8.9 13.9 8.9 13.9s8.9-7.7 8.9-13.9c0-4.9-4-8.8-8.9-8.8z" fill="#0a0907"/><path d="M11.4 15.6l3-3.4 2.2 2.1 3.7-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"/><circle cx="20.5" cy="9.7" r="1.9" fill="currentColor"/></svg>Supply <span>Shock</span></div>
+      <p class="fine">Supply chain risk modelling for importers. Built and run by Joshua Budd. Figures in any review are estimates from a model, not a forecast, and are meant to rank options rather than to be booked into a budget to the dollar.</p>
+    </div>
+    <div>
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="subscribe.html">Subscribe</a>
+      <p class="fine">© 2026 Joshua Budd</p>
+    </div>
+  </div>
+</footer>
+
+<script src="live/leaflet.js"></script>
+<script src="live/land.js"></script>
+<script src="live/map.js"></script>
+<script src="live/live-lanes.js"></script>
+<script src="config.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script>
+setTimeout(function(){
+  var ms=[].slice.call(document.querySelectorAll('.ss-threat'));
+  if(!ms.length) return;
+  var m=ms[Math.floor(ms.length/2)];
+  document.querySelector('#live').scrollIntoView({block:'center'});
+  m.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+}, 3200);
+</script>
+</body>
+</html>

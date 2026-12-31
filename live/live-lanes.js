@@ -67,6 +67,7 @@
     map.draw(lanes);
     map.setThreats(threats);
     if (map.setThreatHandler) map.setThreatHandler(function (t) { showThreat(t); });
+    if (map.setLaneHandler) map.setLaneHandler(function (lane) { showLane(lane); });
     // the plate is sometimes measured before the webfont lands; remeasure once
     setTimeout(function () { map.map.invalidateSize(); }, 250);
 
@@ -99,6 +100,29 @@
         '<p class="live-detail-fix">' + t.mitigation + '</p>' +
         '<p class="live-detail-src">' + t.source + ", " + t.date +
         ' &middot; <a href="' + t.source_url + '" target="_blank" rel="noopener">read the article</a></p>';
+      box.hidden = false;
+      box.querySelector(".live-detail-close").addEventListener("click", function () { box.hidden = true; });
+      box.scrollTop = 0;
+    }
+
+    function showLane(lane) {
+      var box = el("live-detail");
+      if (!box) return;
+      var own = (byLane[lane.id] || []).slice().sort(function (a, b) {
+        return (LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]) || (b.score - a.score);
+      });
+      var colour = CATEGORY[(own[0] || {}).category] || "#4a4438";
+      var rows = own.slice(0, 4).map(function (t) {
+        return '<p class="live-detail-note"><b style="color:' + (CATEGORY[t.category] || "#fff") + '">' + t.level + "</b> · " +
+          escapeHtml(t.kind) + " · " + escapeHtml(t.title) +
+          (t.source_url ? ' <a href="' + escapeHtml(t.source_url) + '" target="_blank" rel="noopener">' + escapeHtml(t.source) + ", " + shortDate(t.date) + "</a>" : "") + "</p>";
+      }).join("");
+      box.innerHTML =
+        '<button class="live-detail-close" type="button" aria-label="Close">&times;</button>' +
+        '<div class="live-detail-band" style="color:' + colour + '">' + escapeHtml(lane.name) + " &middot; " +
+        (own.length ? own.length + (own.length === 1 ? " threat" : " threats") : "clear") + '</div>' +
+        '<div class="live-detail-title">' + escapeHtml(lane.detail || "") + '</div>' +
+        (rows || '<p class="live-detail-note">No tracked event is inside range of this lane right now.</p>');
       box.hidden = false;
       box.querySelector(".live-detail-close").addEventListener("click", function () { box.hidden = true; });
       box.scrollTop = 0;
