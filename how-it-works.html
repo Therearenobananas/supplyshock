@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Supply Chain Risk Model Works | Supply Shock</title>
+<meta name="description" content="How a supply chain risk review is built: the week-by-week model, the 600 simulated years behind each figure, the assumption ledger, and what the report does and does not include.">
+<link rel="canonical" href="https://therearenobananas.github.io/supplyshock/how-it-works.html">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Joshua Budd">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supply Shock">
+<meta property="og:title" content="How the Supply Chain Risk Model Works | Supply Shock">
+<meta property="og:description" content="The week-by-week model, the simulated years, the assumption ledger, and what the report does not include.">
+<meta property="og:url" content="https://therearenobananas.github.io/supplyshock/how-it-works.html">
+<meta property="og:image" content="https://therearenobananas.github.io/supplyshock/assets/report-shock.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231f4e5f'/><text x='50' y='68' font-size='58' font-family='Georgia' fill='white' text-anchor='middle'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://therearenobananas.github.io/supplyshock/" },
+    { "@type": "ListItem", "position": 2, "name": "How it works", "item": "https://therearenobananas.github.io/supplyshock/how-it-works.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Supply <span>Shock</span></a>
+    <nav class="main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="cta" href="subscribe.html">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Method</div>
+    <h1>How the review is built</h1>
+    <p class="lede">No black box. This page explains the model, where each kind of number comes from, and what the report deliberately leaves out.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap-narrow">
+    <h2>The model</h2>
+    <p>Your supply chain is rebuilt as a week-by-week model from the intake workbook: what each factory can make and how long it takes, what each lane costs and carries, how much stock you hold and when you reorder, and what a lost sale costs you in margin.</p>
+    <p>Every week the model fills demand from stock, places orders when you cross a reorder point, lands containers after the lead time, pays duty at the rate in force that week, and charges you for holding stock and for the cash tied up in it. A shock is applied to that schedule, and the model records what happens to sales, cost and profit.</p>
+
+    <h2 style="margin-top:44px">Why 600 years</h2>
+    <p>Demand moves week to week and so does the severity of a shock. Running the same shock across 600 simulated years, each with its own demand draw and severity draw, gives an average you can budget against and a bad year you can survive. The report shows both: the average year, and the one-in-ten bad year.</p>
+
+    <h2 style="margin-top:44px">Every figure has a source</h2>
+    <p>Each number in the model carries a provenance, and the report prints the full list:</p>
+    <ul class="clean">
+      <li><strong>Your data.</strong> Costs, prices, volumes, lead times, stock and route choices, taken from the workbook, with the tab each one came from.</li>
+      <li><strong>Public data.</strong> A named source and the date we read it: freight indices, government tariff schedules, published benchmark rates.</li>
+      <li><strong>Estimates.</strong> Anything no public number covers, with the reasoning written out, marked as a judgement call, and open to replacement with your own quote.</li>
+    </ul>
+    <p>The ledger is generated from the data files, not typed by hand, so it cannot drift away from the numbers in the report.</p>
+
+    <h2 style="margin-top:44px">Your quote beats our estimate</h2>
+    <p>Every estimate is a field, not a conclusion. The workbook has a tab with one row per estimate and a blank column beside it. Put your own figure in, send it back, and the review is rerun with your numbers: the ranking, the costs and the recommended plan all change with them.</p>
+
+    <h2 style="margin-top:44px">What the report does not include</h2>
+    <ul class="clean">
+      <li>Competitor response, price increases you might pass on, or the sales you might win by being the supplier who still has stock.</li>
+      <li>Anything below your suppliers: the model covers what they ship, not what they buy.</li>
+      <li>Currency movements. Everything is in one currency at today's rates.</li>
+      <li>Depreciation, interest, tax or dividends in the projected statements.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>What it is for.</strong> Ranking options and sizing risk, not forecasting next year to the dollar. A review tells you which shock hurts most, which fix pays for itself, and roughly what each is worth.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt tight">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <div>
+      <h2 style="margin-bottom:6px">See it on a real page</h2>
+      <p style="margin:0">A full sample review for a fictional furniture importer.</p>
+    </div>
+    <a class="btn" href="sample-report.html">Open the sample</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:10px">Supply <span>Shock</span></div>
+      <p class="fine">Supply chain risk modelling for importers. Built and run by Joshua Budd.</p>
+    </div>
+    <div>
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="subscribe.html">Subscribe</a>
+      <p class="fine">© 2026 Joshua Budd</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

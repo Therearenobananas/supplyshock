@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /subscribe.html
+
+Sitemap: https://therearenobananas.github.io/supplyshock/sitemap.xml

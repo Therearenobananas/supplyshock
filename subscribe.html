@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe to a Supply Chain Risk Review | Supply Shock</title>
+<meta name="description" content="Buy a one-off supply chain shock review or start the monthly Risk Monitor. You get the intake workbook immediately after checkout, and the report within five business days.">
+<link rel="canonical" href="https://therearenobananas.github.io/supplyshock/subscribe.html">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="Joshua Budd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supply Shock">
+<meta property="og:title" content="Subscribe | Supply Shock">
+<meta property="og:description" content="Buy a shock review or start the monthly Risk Monitor. Intake workbook immediately after checkout.">
+<meta property="og:url" content="https://therearenobananas.github.io/supplyshock/subscribe.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231f4e5f'/><text x='50' y='68' font-size='58' font-family='Georgia' fill='white' text-anchor='middle'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Supply <span>Shock</span></a>
+    <nav class="main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="cta" href="subscribe.html">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap" style="max-width:900px">
+    <h1 style="font-size:34px">Start your review</h1>
+    <p class="lede" style="max-width:620px">Pick a plan. After checkout you get the intake workbook straight away, fill in what you can, and send it back. The report follows within five business days.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px" class="checkout-grid">
+
+      <div>
+        <form id="checkout" autocomplete="on">
+          <div class="field">
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan">
+              <option value="review">Shock Review — one review, one-off</option>
+              <option value="monitor">Risk Monitor — monthly, cancel any time</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" placeholder="Halton &amp; Birch Furniture Co." required>
+          </div>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="First and last name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email for the workbook and the report</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required>
+          </div>
+
+          <button class="btn" type="submit" id="buy" style="width:100%;margin-top:6px">Continue to secure checkout</button>
+          <p class="small" style="margin-top:14px">Card payment is handled by the payment provider; card details never touch this site. Prices in Canadian dollars plus applicable tax.</p>
+        </form>
+      </div>
+
+      <div>
+        <div class="order">
+          <h3 style="font-size:18px;margin-bottom:12px">Order summary</h3>
+          <div class="row"><span id="summary-name">Shock Review</span><span id="summary-price">$2,900</span></div>
+          <div class="row"><span id="summary-cadence">One-off</span><span id="summary-cadence-val">—</span></div>
+          <div class="row"><span>Intake workbook</span><span>Included</span></div>
+          <div class="row"><span>Report turnaround</span><span>5 business days</span></div>
+          <div class="row"><span>Rerun with your own quotes</span><span>Included</span></div>
+          <div class="row total"><span>Due today</span><span id="summary-total">$2,900</span></div>
+        </div>
+        <div class="callout" style="margin-top:22px">
+          <p><strong>What happens after you pay.</strong> You land on a page with the intake workbook to download, a short guide to filling it in, and the address to send it back to. Five business days later you have the report.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="modal-back" id="modal">
+  <div class="modal">
+    <h3>Checkout opens shortly</h3>
+    <p>Card payment is being connected. To reserve a review today, reply to the email that brought you here and we will send a payment link and the intake workbook straight back.</p>
+    <button class="btn" type="button" id="modal-close">Close</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:10px">Supply <span>Shock</span></div>
+      <p class="fine">Supply chain risk modelling for importers. Built and run by Joshua Budd.</p>
+    </div>
+    <div>
+      <a href="how-it-works.html">How it works</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="subscribe.html">Subscribe</a>
+      <p class="fine">© 2026 Joshua Budd</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var cfg = window.SITE_CONFIG;
+  var planSelect = document.getElementById("plan");
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("plan") && cfg.plans[params.get("plan")]) {
+    planSelect.value = params.get("plan");
+  }
+
+  function money(n) { return "$" + n.toLocaleString("en-CA"); }
+
+  function refresh() {
+    var plan = cfg.plans[planSelect.value];
+    document.getElementById("summary-name").textContent = plan.name;
+    document.getElementById("summary-price").textContent = money(plan.price);
+    document.getElementById("summary-cadence").textContent =
+      plan.cadence === "one-off" ? "Billed" : "Billed";
+    document.getElementById("summary-cadence-val").textContent =
+      plan.cadence === "one-off" ? "Once" : money(plan.price) + " a month";
+    document.getElementById("summary-total").textContent = money(plan.price);
+  }
+  planSelect.addEventListener("change", refresh);
+  refresh();
+
+  document.getElementById("checkout").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var plan = cfg.plans[planSelect.value];
+    var email = document.getElementById("email").value.trim();
+    if (!plan.paymentLink) {
+      document.getElementById("modal").classList.add("open");
+      return;
+    }
+    var url = plan.paymentLink;
+    if (email) {
+      url += (url.indexOf("?") === -1 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(email);
+    }
+    window.location.href = url;
+  });
+
+  document.getElementById("modal-close").addEventListener("click", function () {
+    document.getElementById("modal").classList.remove("open");
+  });
+  document.getElementById("modal").addEventListener("click", function (event) {
+    if (event.target === this) this.classList.remove("open");
+  });
+})();
+</script>
+</body>
+</html>
