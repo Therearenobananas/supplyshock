@@ -590,8 +590,8 @@ section.live { padding: 72px 0 84px; border-top: 1px solid var(--line); backgrou
 .live-head .eyebrow { font-family: var(--sans); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
 .live-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; margin-bottom: 14px; }
 .live-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0; border: 1px solid var(--line); background: #0b0a08; }
-.live-map { height: 348px; background: #0f0d0a; }
-.live-panel { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; max-height: 348px; overflow: hidden; }
+.live-map { height: 400px; background: #0f0d0a; }
+.live-panel { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; max-height: 400px; overflow: hidden; }
 .live-index { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
 .live-index-num { font-family: var(--serif); font-size: 46px; line-height: 1; color: var(--ink); }
 .live-index-label { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
@@ -636,7 +636,10 @@ section.live { padding: 72px 0 84px; border-top: 1px solid var(--line); backgrou
 .leaflet-popup-content-wrapper { background: #16130e; color: #e8e2d2; border: 1px solid #2f2a21; border-radius: 0;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
 .leaflet-popup-tip { background: #16130e; border: 1px solid #2f2a21; }
-.leaflet-popup-content { margin: 13px 15px; font-size: 12.5px; line-height: 1.5; }
+.leaflet-popup-content { margin: 13px 15px; font-size: 12.5px; line-height: 1.5; overflow-y: auto; }
+.leaflet-popup-scrolled { border-bottom: 1px solid #2f2a21; border-top: 1px solid #2f2a21; scrollbar-width: thin; }
+.leaflet-popup-scrolled::-webkit-scrollbar { width: 6px; }
+.leaflet-popup-scrolled::-webkit-scrollbar-thumb { background: #4a4132; }
 .leaflet-popup-close-button { color: #8d8677 !important; }
 .pop-band { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; }
 .pop-title { font-size: 13.5px; margin: 3px 0 6px; color: #f3eddd; }

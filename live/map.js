@@ -213,7 +213,8 @@ window.SSMap = (function () {
           }
 
           line.bindTooltip(lane.tip || (lane.name + " · " + lane.band + " risk"), { sticky: true, className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
-          if (lane.popup) line.bindPopup(lane.popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 280 });
+          if (lane.popup) line.bindPopup(lane.popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 300,
+            maxHeight: 240, autoPan: true, autoPanPadding: [22, 22] });
           line.on("mouseover", function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
           line.on("mouseout", function () { line.setStyle({ weight: weight, opacity: fallback ? 0.55 : 0.95 }); });
           lane._line = line;
@@ -268,7 +269,8 @@ window.SSMap = (function () {
           '<p class="pop-fix">' + threat.mitigation + "</p>" +
           '<p class="pop-src">' + threat.source + ", " + threat.date +
           ' &middot; <a href="' + threat.source_url + '" target="_blank" rel="noopener">source</a></p>';
-        marker.bindPopup(popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 300 });
+        marker.bindPopup(popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 320,
+          maxHeight: 280, autoPan: true, autoPanPadding: [22, 22], closeButton: true });
         marker.bindTooltip(threat.kind + " · " + threat.level + " · " + (threat.lane_name || ""), { className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
       });
     }

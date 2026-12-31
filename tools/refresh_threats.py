@@ -84,15 +84,15 @@ CATEGORY = {
 }
 
 NEWS_QUERIES = [
-    ("conflict", 'shipping attacked OR vessel attacked Red Sea OR Houthi shipping'),
-    ("strike", 'port strike OR dockworkers strike OR port workers walkout'),
-    ("sanctions", 'shipping sanctions OR export ban OR export controls shipping'),
-    ("chokepoint", 'Suez Canal restrictions OR Panama Canal transit restrictions OR Hormuz shipping'),
-    ("trade restriction", 'import ban OR customs blockade OR trade restrictions shipping'),
-    ("tariff", 'tariffs imports shipping OR new tariff container'),
-    ("freight spike", 'container freight rates surge OR ocean freight rates jump'),
-    ("currency", 'currency devaluation OR currency crisis exports'),
-    ("fuel", 'bunker fuel prices OR shipping fuel costs surge'),
+    ("conflict", "shipping attacked Red Sea Houthi"),
+    ("strike", "port strike dockworkers"),
+    ("sanctions", "shipping sanctions export controls"),
+    ("chokepoint", "Suez Canal restrictions shipping"),
+    ("trade restriction", "import ban shipping trade restrictions"),
+    ("tariff", "tariffs imports container shipping"),
+    ("freight spike", "container freight rates surge"),
+    ("currency", "currency devaluation exports"),
+    ("fuel", "bunker fuel prices shipping"),
 ]
 
 # Place names that put a news story on the map. Longest match wins, so
@@ -234,6 +234,23 @@ def find_place(text):
     return best
 
 
+def _direct_link(link):
+    """Bing's RSS hands back a click wrapper; the real article URL rides in it."""
+    if not link:
+        return ""
+    if "bing.com/news/apiclick" in link:
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+        target = (query.get("url") or [""])[0]
+        return target if target.startswith("http") else ""
+    return link if link.startswith("http") else ""
+
+
+def _fetch_news(url, timeout=25):
+    request = urllib.request.Request(url, headers={"User-Agent": 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36'})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read().decode("utf-8", "replace")
+
+
 def news_threats(lanes, ports, days=21, keep=10):
     """Political and economic threats from free news feeds.
 
@@ -245,13 +262,16 @@ def news_threats(lanes, ports, days=21, keep=10):
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     found = {}
     for kind, query in NEWS_QUERIES:
-        url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(query)
-               + "&hl=en-CA&gl=CA&ceid=CA:en")
+        url = ("https://www.bing.com/news/search?q=" + urllib.parse.quote(query)
+               + "&format=RSS&count=30")
         try:
-            xml = fetch(url, timeout=25)
+            xml = _fetch_news(url)
         except Exception:
             continue
         for item in parse_rss(xml):
+            item["link"] = _direct_link(item["link"])
+            if not item["link"]:
+                continue
             title = item["title"]
             if not title or title in found:
                 continue
@@ -283,12 +303,15 @@ def news_threats(lanes, ports, days=21, keep=10):
         if not level:
             continue
         outlet = item["source"] or ""
+        if not outlet:
+            host = urllib.parse.urlparse(item["link"]).netloc
+            outlet = host.replace("www.", "").split(".")[0].title() if host else "News report"
         clean_title = title
         if outlet and clean_title.endswith(" - " + outlet):
             clean_title = clean_title[: -(len(outlet) + 3)]
         threats.append({
             "id": "news-" + str(abs(hash(title)) % 10**12),
-            "source": outlet or "Google News",
+            "source": outlet,
             "source_url": item["link"],
             "date": published.date().isoformat(),
             "updated": published.date().isoformat(),
