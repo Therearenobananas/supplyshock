@@ -246,6 +246,8 @@ window.SSMap = (function () {
     var THREAT_COLORS = { High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#8a8172" };
     var CATEGORY_COLORS = { environmental: "#6fae9a", political: "#c2483b", economic: "#d6b25c" };
 
+    var onThreat = null;
+
     function setThreats(threats) {
       threatGroup.clearLayers();
       (threats || []).forEach(function (threat) {
@@ -254,9 +256,9 @@ window.SSMap = (function () {
         var marker = L.marker([threat.lat, shiftLng(threat.lon)], {
           pane: "routes",
           icon: L.divIcon({
-            className: "ss-threat",
+            className: "ss-threat" + (threat.standing ? " ss-standing" : ""),
             html: '<span class="ss-threat-dot" style="width:' + size + "px;height:" + size +
-                  "px;border-color:" + colour + ";background:" + (theme === "dark" ? "#100e0b" : "#fcfbf7") +
+                  "px;border-color:" + colour + ";background:" + (threat.standing ? "transparent" : (theme === "dark" ? "#100e0b" : "#fcfbf7")) +
                   '"><i style="background:' + colour + '"></i></span>',
             iconSize: [size, size],
             iconAnchor: [size / 2, size / 2]
@@ -269,9 +271,9 @@ window.SSMap = (function () {
           '<p class="pop-fix">' + threat.mitigation + "</p>" +
           '<p class="pop-src">' + threat.source + ", " + threat.date +
           ' &middot; <a href="' + threat.source_url + '" target="_blank" rel="noopener">source</a></p>';
-        marker.bindPopup(popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 320,
-          maxHeight: 280, autoPan: true, autoPanPadding: [22, 22], closeButton: true });
-        marker.bindTooltip(threat.kind + " · " + threat.level + " · " + (threat.lane_name || ""), { className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
+        marker._record = popup;
+        marker.on("click", function () { if (onThreat) onThreat(threat); });
+        marker.bindTooltip((threat.standing ? "standing · " : "") + threat.kind + " · " + threat.level + " · " + (threat.lane_name || ""), { className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
       });
     }
 
@@ -284,7 +286,8 @@ window.SSMap = (function () {
 
     map.on("zoomend", toggleLabels);
 
-    return { map: map, draw: draw, focus: focus, setThreats: setThreats, palette: pal };
+    return { map: map, draw: draw, focus: focus, setThreats: setThreats, palette: pal,
+      setThreatHandler: function (fn) { onThreat = fn; } };
   }
 
   return { create: Map, colors: COLORS, threatColors: { High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#8a8172" },

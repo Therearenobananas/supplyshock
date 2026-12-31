@@ -66,6 +66,7 @@
     var map = SSMap.create(el("live-map"), { theme: "dark" });
     map.draw(lanes);
     map.setThreats(threats);
+    if (map.setThreatHandler) map.setThreatHandler(function (t) { showThreat(t); });
     // the plate is sometimes measured before the webfont lands; remeasure once
     setTimeout(function () { map.map.invalidateSize(); }, 250);
 
@@ -85,6 +86,32 @@
     el("live-stamp").textContent = when.toLocaleString("en-CA", {
       month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
     });
+
+    function showThreat(t) {
+      var box = el("live-detail");
+      if (!box) return;
+      var colour = (SSMap.threatCategories && SSMap.threatCategories[t.category]) || "#d6b25c";
+      box.innerHTML =
+        '<button class="live-detail-close" type="button" aria-label="Close">&times;</button>' +
+        '<div class="live-detail-band" style="color:' + colour + '">' + (t.category || "environmental") + " &middot; " + t.level + '</div>' +
+        '<div class="live-detail-title">' + t.title + '</div>' +
+        '<p class="live-detail-note">' + t.basis + '</p>' +
+        '<p class="live-detail-fix">' + t.mitigation + '</p>' +
+        '<p class="live-detail-src">' + t.source + ", " + t.date +
+        ' &middot; <a href="' + t.source_url + '" target="_blank" rel="noopener">read the article</a></p>';
+      box.hidden = false;
+      box.querySelector(".live-detail-close").addEventListener("click", function () { box.hidden = true; });
+      box.scrollTop = 0;
+    }
+
+    var standingNote = el("live-standing");
+    if (standingNote) {
+      var standing = threats.filter(function (t) { return t.standing; });
+      standingNote.innerHTML = standing.length
+        ? "<b>" + standing.length + " standing conditions</b> on these lanes, from " + (live.standing_as_of || "the last check") +
+          ". Dashed markers. They stay on the map between news cycles and are left out of the index."
+        : "";
+    }
 
     el("live-list").innerHTML = threats.slice(0, 5).map(function (t) {
       var colour = CATEGORY[t.category] || "#8a8172";

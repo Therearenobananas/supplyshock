@@ -486,6 +486,32 @@ def main():
     for threat in threats:
         threat.setdefault("category", CATEGORY.get(threat["kind"], "environmental"))
 
+    # Standing conditions: structural cost and routing facts that stay on the
+    # map whether or not they are in the news this week. They carry the same
+    # citation discipline, and they are kept out of the live index so the number
+    # still says what is happening now.
+    standing = []
+    standing_as_of = ""
+    standing_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                 "data", "standing-threats.json")
+    try:
+        with open(standing_path) as handle:
+            standing_doc = json.load(handle)
+        standing_as_of = standing_doc.get("as_of", "")
+        lane_names = {lane["id"]: lane.get("name", lane["id"]) for lane in lanes}
+        for item in standing_doc.get("threats", []):
+            record = dict(item)
+            record["standing"] = True
+            record["alert"] = "standing"
+            record["score"] = 0
+            record["lane"] = (record.get("lanes") or [""])[0]
+            record["lane_name"] = lane_names.get(record["lane"], record["lane"])
+            record["lane_km"] = record.get("lane_km", 0)
+            record["lanes"] = record.get("lanes", [])
+            standing.append(record)
+    except Exception as exc:
+        problems.append(f"standing: {exc}")
+
     merged = 0
     deduped = {}
     for threat in threats:
@@ -537,8 +563,10 @@ def main():
         ],
         "problems": problems,
         "merged_duplicates": merged,
+        "standing_as_of": standing_as_of,
+        "standing_count": len(standing),
         "lanes": lane_rows,
-        "threats": threats,
+        "threats": threats + standing,
     }
     with open(args.out, "w") as handle:
         json.dump(payload, handle, indent=1)
