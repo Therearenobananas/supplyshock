@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-31T00:13:07-05:00",
+ "generated_at": "2026-12-31T13:18:18+00:00",
  "index": {
-  "value": 83,
+  "value": 82,
   "band": "High",
   "counts": {
    "High": 10,
    "Elevated": 0,
-   "Moderate": 3,
-   "Low": 4
+   "Moderate": 0,
+   "Low": 3
   },
-  "events": 17,
+  "events": 13,
   "by_category": {
-   "environmental": 7,
+   "environmental": 3,
    "political": 6,
    "economic": 4
   }
@@ -82,15 +82,15 @@
    "counts": {
     "High": 7,
     "Elevated": 0,
-    "Moderate": 1,
-    "Low": 4
+    "Moderate": 0,
+    "Low": 3
    },
    "by_category": {
-    "environmental": 5,
+    "environmental": 3,
     "political": 6,
     "economic": 1
    },
-   "events": 12
+   "events": 10
   },
   {
    "id": "trans-atlantic",
@@ -100,33 +100,33 @@
    "counts": {
     "High": 2,
     "Elevated": 0,
-    "Moderate": 1,
+    "Moderate": 0,
     "Low": 0
    },
    "by_category": {
-    "environmental": 1,
+    "environmental": 0,
     "political": 0,
     "economic": 2
    },
-   "events": 3
+   "events": 2
   },
   {
    "id": "asia-us-east",
    "name": "Asia to US East via Panama",
    "detail": "Yantian across the Pacific, through the Panama Canal, up to New York",
-   "level": "Moderate",
+   "level": null,
    "counts": {
     "High": 0,
     "Elevated": 0,
-    "Moderate": 1,
+    "Moderate": 0,
     "Low": 0
    },
    "by_category": {
-    "environmental": 1,
+    "environmental": 0,
     "political": 0,
     "economic": 0
    },
-   "events": 1
+   "events": 0
   },
   {
    "id": "middle-east-asia",
@@ -149,7 +149,7 @@
  ],
  "threats": [
   {
-   "id": "news-622777762263",
+   "id": "news-848105193003",
    "source": "Arise",
    "source_url": "https://www.arise.tv/houthis-claim-attacks-on-saudi-energy-facilities-threaten-red-sea-ports/",
    "date": "2026-12-30",
@@ -172,7 +172,30 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-90696916760",
+   "id": "news-29813185747",
+   "source": "Israelnationalnews",
+   "source_url": "https://www.israelnationalnews.com/news/440068",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
+   "kind": "conflict",
+   "category": "political",
+   "title": "Iran\u2019s Houthi front Is becoming a strategic threat to Israel\u2019s Red Sea future",
+   "place": "Red Sea",
+   "lat": 15.0,
+   "lon": 41.0,
+   "lane": "asia-europe",
+   "lane_name": "Asia to Europe via Suez",
+   "lane_km": 33,
+   "port": "Jebel Ali",
+   "port_km": 1840,
+   "alert": "reported",
+   "score": 85.2,
+   "level": "High",
+   "basis": "Reported by Israelnationalnews on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
+  },
+  {
+   "id": "news-434705871322",
    "source": "Khaama",
    "source_url": "https://www.khaama.com/houthis-threaten-saudi-red-sea-ports/",
    "date": "2026-12-29",
@@ -195,7 +218,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-258328728844",
+   "id": "news-678896510435",
    "source": "Arabtimesonline",
    "source_url": "https://www.arabtimesonline.com/news/iran-backed-houthis-demand-evacuation-of-all-saudi-red-sea-ports/",
    "date": "2026-12-29",
@@ -218,14 +241,14 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-777300014313",
-   "source": "Thedefensepost",
-   "source_url": "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/",
-   "date": "2026-12-27",
-   "updated": "2026-12-27",
+   "id": "news-988168392551",
+   "source": "Outlookindia",
+   "source_url": "https://www.outlookindia.com/international/china-houthis-red-sea-safe-passage-arms-parts-deal-strait-of-hormuz-iran-war-donald-trump",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
    "kind": "conflict",
    "category": "political",
-   "title": "Yemen\u2019s Red Sea Fuel Imports Fell 70 Percent Amid Houthi Shipping War, Study Says",
+   "title": "China-Houthi Deal: Beijing Traded Red Sea Safe Passage For Arms Parts, Report Says",
    "place": "Red Sea",
    "lat": 15.0,
    "lon": 41.0,
@@ -235,36 +258,13 @@
    "port": "Jebel Ali",
    "port_km": 1840,
    "alert": "reported",
-   "score": 85.2,
+   "score": 68.1,
    "level": "High",
-   "basis": "Reported by Thedefensepost on 2026-12-27: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "basis": "Reported by Outlookindia on 2026-12-17: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-3973693494",
-   "source": "Riotimesonline",
-   "source_url": "https://www.riotimesonline.com/egypt-suez-canal-toll-surcharges-rise-march-2027/",
-   "date": "2026-12-26",
-   "updated": "2026-12-26",
-   "kind": "canal or strait restriction",
-   "category": "political",
-   "title": "Suez Canal Lifts Toll Surcharges From March",
-   "place": "Suez Canal",
-   "lat": 30.5,
-   "lon": 32.3,
-   "lane": "asia-europe",
-   "lane_name": "Asia to Europe via Suez",
-   "lane_km": 49,
-   "port": "Suez",
-   "port_km": 66,
-   "alert": "reported",
-   "score": 73.7,
-   "level": "High",
-   "basis": "Reported by Riotimesonline on 2026-12-26: a canal or strait restriction story naming Suez Canal, which sits 49 km from the Asia to Europe via Suez lane and 66 km from Suez. This is a news report, not an official alert.",
-   "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
-  },
-  {
-   "id": "news-319511901707",
+   "id": "news-553276734227",
    "source": "Finance",
    "source_url": "https://finance.yahoo.com/markets/stocks/articles/3-shipping-stocks-direct-exposure-090749088.html",
    "date": "2026-12-30",
@@ -287,7 +287,7 @@
    "mitigation": "A tariff change moves the landed cost on this lane. Rerun the model with the new rate before the next purchase order, and check whether the origin can be shifted."
   },
   {
-   "id": "news-403430722232",
+   "id": "news-114257118396",
    "source": "Thehindubusinessline",
    "source_url": "https://www.thehindubusinessline.com/economy/logistics/shanghai-rotterdam-shipping-costs-surge-39-in-a-month-further-increases-likely/article71855610.ece",
    "date": "2026-12-25",
@@ -310,7 +310,7 @@
    "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
   },
   {
-   "id": "news-714660165112",
+   "id": "news-455276435582",
    "source": "Moneycontrol",
    "source_url": "https://www.moneycontrol.com/news/business/shipping-costs-on-key-asia-europe-route-surge-39-in-a-month-more-hikes-likely-in-january-14111257.html",
    "date": "2026-12-24",
@@ -333,7 +333,7 @@
    "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
   },
   {
-   "id": "news-29660658329",
+   "id": "news-104819237447",
    "source": "Riotimesonline",
    "source_url": "https://www.riotimesonline.com/egypt-suez-zone-distribution-centres-customs-rules-2026/",
    "date": "2026-12-22",
@@ -356,7 +356,7 @@
    "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
   },
   {
-   "id": "news-740146445728",
+   "id": "news-334225824724",
    "source": "Freightwaves",
    "source_url": "https://www.freightwaves.com/news/asia-us-west-coast-container-rates-climb-for-second-week-on-pre-lunar-new-year-demand-tariff-fears",
    "date": "2026-12-29",
@@ -377,75 +377,6 @@
    "level": "High",
    "basis": "Reported by Freightwaves on 2026-12-29: a freight rate spike story naming Mediterranean, which sits 22 km from the Asia to Europe via Suez lane and 600 km from Piraeus. This is a news report, not an official alert.",
    "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
-  },
-  {
-   "id": "gdacs-1023877-19",
-   "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR",
-   "date": "2026-04-21",
-   "updated": "2026-12-29",
-   "kind": "drought",
-   "title": "Northern South America, Panama Isthmus-2026",
-   "place": "Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
-   "lat": 9.161,
-   "lon": -79.547,
-   "lane": "asia-us-east",
-   "lane_name": "Asia to US East via Panama",
-   "lane_km": 3,
-   "port": "Panama",
-   "port_km": 17,
-   "alert": "Orange",
-   "score": 24.4,
-   "level": "Moderate",
-   "basis": "Orange alert drought from GDACS, 3 km from the Asia to US East via Panama lane and 17 km from Panama.",
-   "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
-   "category": "environmental"
-  },
-  {
-   "id": "gdacs-1104253-191",
-   "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=191&eventtype=FL",
-   "date": "2026-10-24",
-   "updated": "2026-12-29",
-   "kind": "flood",
-   "title": "Flood in Indonesia",
-   "place": "Indonesia",
-   "lat": -0.1548,
-   "lon": 104.5804,
-   "lane": "asia-europe",
-   "lane_name": "Asia to Europe via Suez",
-   "lane_km": 173,
-   "port": "Singapore",
-   "port_km": 180,
-   "alert": "Green",
-   "score": 20.1,
-   "level": "Moderate",
-   "basis": "Green alert flood from GDACS, 173 km from the Asia to Europe via Suez lane and 180 km from Singapore.",
-   "mitigation": "Inland road and rail delays run a fortnight past the water dropping. Expect the terminal to work through a backlog and hold two extra weeks on this lane.",
-   "category": "environmental"
-  },
-  {
-   "id": "gdacs-1104290-23",
-   "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1104290&episodeid=23&eventtype=FL",
-   "date": "2026-11-17",
-   "updated": "2026-12-30",
-   "kind": "flood",
-   "title": "Flood in United States",
-   "place": "United States",
-   "lat": 42.139,
-   "lon": -70.6898,
-   "lane": "trans-atlantic",
-   "lane_name": "Trans-Atlantic",
-   "lane_km": 179,
-   "port": "New York",
-   "port_km": 324,
-   "alert": "Green",
-   "score": 19.8,
-   "level": "Moderate",
-   "basis": "Green alert flood from GDACS, 179 km from the Trans-Atlantic lane and 324 km from New York.",
-   "mitigation": "Inland road and rail delays run a fortnight past the water dropping. Expect the terminal to work through a backlog and hold two extra weeks on this lane.",
-   "category": "environmental"
   },
   {
    "id": "gdacs-1585208-1755376",
@@ -471,25 +402,25 @@
    "category": "environmental"
   },
   {
-   "id": "gdacs-1584871-1755013",
+   "id": "gdacs-1585320-1755512",
    "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1584871&episodeid=1755013&eventtype=EQ",
-   "date": "2026-12-28",
-   "updated": "2026-12-28",
+   "source_url": "https://www.gdacs.org/report.aspx?eventid=1585320&episodeid=1755512&eventtype=EQ",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
    "kind": "earthquake",
-   "title": "Earthquake in Eastern Gulf Of Aden",
-   "place": "Eastern Gulf Of Aden",
-   "lat": 13.291,
-   "lon": 50.3283,
+   "title": "Earthquake in Greece",
+   "place": "Greece",
+   "lat": 36.693,
+   "lon": 21.6329,
    "lane": "asia-europe",
    "lane_name": "Asia to Europe via Suez",
-   "lane_km": 183,
-   "port": "Jebel Ali",
-   "port_km": 1393,
+   "lane_km": 230,
+   "port": "Piraeus",
+   "port_km": 225,
    "alert": "Green",
-   "score": 13.5,
+   "score": 12.1,
    "level": "Low",
-   "basis": "Green alert earthquake from GDACS, 183 km from the Asia to Europe via Suez lane and 1393 km from Jebel Ali.",
+   "basis": "Green alert earthquake from GDACS, 230 km from the Asia to Europe via Suez lane and 225 km from Piraeus.",
    "mitigation": "Even without damage, inland transport and terminal systems slow for a week or more. Check the port's status before the next booking.",
    "category": "environmental"
   },
@@ -513,29 +444,6 @@
    "score": 11.3,
    "level": "Low",
    "basis": "Green alert drought from GDACS, 46 km from the Asia to Europe via Suez lane and 1651 km from Antwerp.",
-   "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
-   "category": "environmental"
-  },
-  {
-   "id": "gdacs-1018545-25",
-   "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR",
-   "date": "2026-03-21",
-   "updated": "2026-12-29",
-   "kind": "drought",
-   "title": "South-East Asia-2026",
-   "place": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
-   "lat": 13.746,
-   "lon": 107.999,
-   "lane": "asia-europe",
-   "lane_name": "Asia to Europe via Suez",
-   "lane_km": 331,
-   "port": "Hong Kong",
-   "port_km": 1155,
-   "alert": "Orange",
-   "score": 11.3,
-   "level": "Low",
-   "basis": "Orange alert drought from GDACS, 331 km from the Asia to Europe via Suez lane and 1155 km from Hong Kong.",
    "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
    "category": "environmental"
   },
