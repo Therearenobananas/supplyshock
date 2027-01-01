@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T19:11:33+00:00",
+ "generated_at": "2027-01-01T19:17:34+00:00",
  "index": {
   "value": 85,
   "band": "High",
@@ -149,7 +149,7 @@
  ],
  "threats": [
   {
-   "id": "news-257613293299",
+   "id": "news-146693674049",
    "source": "Themedialine",
    "source_url": "https://themedialine.org/headlines/saudi-led-coalition-clears-26-suspected-houthi-naval-mines-from-red-sea-shipping-routes/",
    "date": "2027-01-01",
@@ -172,7 +172,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-26660244627",
+   "id": "news-513062840830",
    "source": "Arise",
    "source_url": "https://www.arise.tv/houthis-claim-attacks-on-saudi-energy-facilities-threaten-red-sea-ports/",
    "date": "2026-12-30",
@@ -195,7 +195,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-240600446929",
+   "id": "news-675400692475",
    "source": "Marinelink",
    "source_url": "https://www.marinelink.com/news/houthis-lay-naval-mines-southern-red-sea-545438",
    "date": "2026-12-31",
@@ -218,7 +218,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-273323082771",
+   "id": "news-109925447672",
    "source": "Thedefensepost",
    "source_url": "https://thedefensepost.com/2026/12/31/houthis-have-begun-mining-southern-red-sea-shipping-lanes-coalition-says/",
    "date": "2026-12-31",
@@ -241,7 +241,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-872643953626",
+   "id": "news-793446270954",
    "source": "Ijr",
    "source_url": "https://ijr.com/discover/coalition-reports-removing-26-mines-threatening-shipping-b5d3de7d",
    "date": "2026-12-31",
@@ -264,7 +264,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-704671614359",
+   "id": "news-187089243002",
    "source": "Israelnationalnews",
    "source_url": "https://www.israelnationalnews.com/news/440068",
    "date": "2026-12-31",
@@ -287,7 +287,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-551996474486",
+   "id": "news-607103098310",
    "source": "Thedefensepost",
    "source_url": "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/",
    "date": "2026-12-27",
@@ -310,7 +310,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-128637924814",
+   "id": "news-606759572821",
    "source": "Khaama",
    "source_url": "https://www.khaama.com/houthis-threaten-saudi-red-sea-ports/",
    "date": "2026-12-29",
@@ -333,7 +333,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-44601311284",
+   "id": "news-860715214940",
    "source": "Maritime-Executive",
    "source_url": "https://maritime-executive.com/article/suez-canal-to-increase-transit-surcharges-in-2027-as-ship-volumes-rise",
    "date": "2026-12-31",
@@ -356,7 +356,7 @@
    "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
   },
   {
-   "id": "news-760644713144",
+   "id": "news-118078099621",
    "source": "Riotimesonline",
    "source_url": "https://www.riotimesonline.com/egypt-suez-canal-toll-surcharges-rise-march-2027/",
    "date": "2026-12-26",
@@ -475,14 +475,14 @@
   },
   {
    "id": "standing-red-sea-rerouting",
-   "title": "Red Sea routing avoidance is still the default for many carriers",
+   "title": "Carriers are moving back to Suez, and the reroute premium is unwinding",
    "category": "political",
    "kind": "canal or strait restriction",
-   "level": "Elevated",
-   "basis": "Carriers have kept routing around the Cape of Good Hope rather than through Bab el-Mandeb, which adds roughly ten days on Asia-Europe. Standing condition, not a single incident. Checked against UKMTO advisories on 2027-01-01.",
-   "mitigation": "Plan Asia-Europe on the longer transit and buy the extra week of stock cover deliberately. Re-test the Suez routing only when a carrier you use actually restores it.",
-   "source": "UKMTO",
-   "source_url": "https://www.ukmto.org/",
+   "level": "Moderate",
+   "basis": "Cape of Good Hope diversions fell from more than 350 container ships at the start of 2026 to a projected under 110 by year end, Suez transits are at a three-year high, and the Gemini partners targeted a complete return of their Asia-Europe services to Suez by mid-January 2027, with a full industry return expected by the end of the first quarter (Linerlytica data via Seatrade Maritime, 15 December 2026; The Loadstar, 17 November 2026). It is not settled: the Saudi-led coalition reported Houthi mines at the southern Red Sea oil chokepoint on 31 December 2026, so the return can reverse. Checked on 2027-01-01.",
+   "mitigation": "Price Asia-Europe on Suez transit times again and stop carrying the extra week of stock cover the Cape routing needed. Keep the reversal in the plan: if a carrier you use goes back around the Cape, the ten-day hit and the cover come back with it.",
+   "source": "Linerlytica via Seatrade Maritime; The Loadstar",
+   "source_url": "https://www.seatrade-maritime.com/containers/red-sea-container-line-redeployment-gathers-pace",
    "date": "2027-01-01",
    "lat": 15.0,
    "lon": 41.0,
