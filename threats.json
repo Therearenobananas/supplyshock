@@ -1,18 +1,18 @@
 {
- "generated_at": "2027-01-01T19:17:34+00:00",
+ "generated_at": "2027-01-01T22:49:38+00:00",
  "index": {
   "value": 85,
   "band": "High",
   "counts": {
-   "High": 10,
+   "High": 9,
    "Elevated": 0,
    "Moderate": 0,
-   "Low": 3
+   "Low": 2
   },
-  "events": 13,
+  "events": 11,
   "by_category": {
-   "environmental": 3,
-   "political": 10,
+   "environmental": 2,
+   "political": 9,
    "economic": 0
   }
  },
@@ -80,17 +80,17 @@
    "detail": "Shanghai and Singapore through Malacca, the Gulf of Aden, the Red Sea and Suez to Rotterdam",
    "level": "High",
    "counts": {
-    "High": 10,
+    "High": 9,
     "Elevated": 0,
     "Moderate": 0,
-    "Low": 3
+    "Low": 2
    },
    "by_category": {
-    "environmental": 3,
-    "political": 10,
+    "environmental": 2,
+    "political": 9,
     "economic": 0
    },
-   "events": 13
+   "events": 11
   },
   {
    "id": "trans-atlantic",
@@ -149,7 +149,7 @@
  ],
  "threats": [
   {
-   "id": "news-146693674049",
+   "id": "news-991247542334",
    "source": "Themedialine",
    "source_url": "https://themedialine.org/headlines/saudi-led-coalition-clears-26-suspected-houthi-naval-mines-from-red-sea-shipping-routes/",
    "date": "2027-01-01",
@@ -172,7 +172,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-513062840830",
+   "id": "news-59219016523",
    "source": "Arise",
    "source_url": "https://www.arise.tv/houthis-claim-attacks-on-saudi-energy-facilities-threaten-red-sea-ports/",
    "date": "2026-12-30",
@@ -195,7 +195,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-675400692475",
+   "id": "news-466297173134",
    "source": "Marinelink",
    "source_url": "https://www.marinelink.com/news/houthis-lay-naval-mines-southern-red-sea-545438",
    "date": "2026-12-31",
@@ -218,7 +218,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-109925447672",
+   "id": "news-868530730100",
    "source": "Thedefensepost",
    "source_url": "https://thedefensepost.com/2026/12/31/houthis-have-begun-mining-southern-red-sea-shipping-lanes-coalition-says/",
    "date": "2026-12-31",
@@ -241,7 +241,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-793446270954",
+   "id": "news-280553433179",
    "source": "Ijr",
    "source_url": "https://ijr.com/discover/coalition-reports-removing-26-mines-threatening-shipping-b5d3de7d",
    "date": "2026-12-31",
@@ -264,7 +264,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-187089243002",
+   "id": "news-739112070715",
    "source": "Israelnationalnews",
    "source_url": "https://www.israelnationalnews.com/news/440068",
    "date": "2026-12-31",
@@ -287,30 +287,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-607103098310",
-   "source": "Thedefensepost",
-   "source_url": "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/",
-   "date": "2026-12-27",
-   "updated": "2026-12-27",
-   "kind": "conflict",
-   "category": "political",
-   "title": "Yemen\u2019s Red Sea Fuel Imports Fell 70 Percent Amid Houthi Shipping War, Study Says",
-   "place": "Red Sea",
-   "lat": 15.0,
-   "lon": 41.0,
-   "lane": "asia-europe",
-   "lane_name": "Asia to Europe via Suez",
-   "lane_km": 33,
-   "port": "Jebel Ali",
-   "port_km": 1840,
-   "alert": "reported",
-   "score": 85.2,
-   "level": "High",
-   "basis": "Reported by Thedefensepost on 2026-12-27: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
-   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
-  },
-  {
-   "id": "news-606759572821",
+   "id": "news-868371624406",
    "source": "Khaama",
    "source_url": "https://www.khaama.com/houthis-threaten-saudi-red-sea-ports/",
    "date": "2026-12-29",
@@ -333,50 +310,50 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-860715214940",
-   "source": "Maritime-Executive",
-   "source_url": "https://maritime-executive.com/article/suez-canal-to-increase-transit-surcharges-in-2027-as-ship-volumes-rise",
-   "date": "2026-12-31",
-   "updated": "2026-12-31",
-   "kind": "canal or strait restriction",
+   "id": "news-961694949069",
+   "source": "Thedefensepost",
+   "source_url": "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/",
+   "date": "2026-12-27",
+   "updated": "2026-12-27",
+   "kind": "conflict",
    "category": "political",
-   "title": "Suez Canal to Increase Transit Surcharges in 2027 as Ship Volumes Rise",
-   "place": "Suez Canal",
-   "lat": 30.5,
-   "lon": 32.3,
+   "title": "Yemen\u2019s Red Sea Fuel Imports Fell 70 Percent Amid Houthi Shipping War, Study Says",
+   "place": "Red Sea",
+   "lat": 15.0,
+   "lon": 41.0,
    "lane": "asia-europe",
    "lane_name": "Asia to Europe via Suez",
-   "lane_km": 49,
-   "port": "Suez",
-   "port_km": 66,
+   "lane_km": 33,
+   "port": "Jebel Ali",
+   "port_km": 1840,
    "alert": "reported",
-   "score": 73.7,
+   "score": 85.2,
    "level": "High",
-   "basis": "Reported by Maritime-Executive on 2026-12-31: a canal or strait restriction story naming Suez Canal, which sits 49 km from the Asia to Europe via Suez lane and 66 km from Suez. This is a news report, not an official alert.",
-   "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
+   "basis": "Reported by Thedefensepost on 2026-12-27: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-118078099621",
-   "source": "Riotimesonline",
-   "source_url": "https://www.riotimesonline.com/egypt-suez-canal-toll-surcharges-rise-march-2027/",
-   "date": "2026-12-26",
-   "updated": "2026-12-26",
-   "kind": "canal or strait restriction",
+   "id": "news-188945245109",
+   "source": "Timesofisrael",
+   "source_url": "https://www.timesofisrael.com/liveblog_entry/saudi-led-coalition-says-houthis-have-begun-laying-naval-mines-in-southern-red-sea/",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
+   "kind": "conflict",
    "category": "political",
-   "title": "Suez Canal Lifts Toll Surcharges From March",
-   "place": "Suez Canal",
-   "lat": 30.5,
-   "lon": 32.3,
+   "title": "Saudi-led coalition says Houthis have begun laying naval mines in southern Red Sea",
+   "place": "Red Sea",
+   "lat": 15.0,
+   "lon": 41.0,
    "lane": "asia-europe",
    "lane_name": "Asia to Europe via Suez",
-   "lane_km": 49,
-   "port": "Suez",
-   "port_km": 66,
+   "lane_km": 33,
+   "port": "Jebel Ali",
+   "port_km": 1840,
    "alert": "reported",
-   "score": 73.7,
+   "score": 85.2,
    "level": "High",
-   "basis": "Reported by Riotimesonline on 2026-12-26: a canal or strait restriction story naming Suez Canal, which sits 49 km from the Asia to Europe via Suez lane and 66 km from Suez. This is a news report, not an official alert.",
-   "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
+   "basis": "Reported by Timesofisrael on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
    "id": "gdacs-1585208-1755376",
@@ -422,29 +399,6 @@
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 230 km from the Asia to Europe via Suez lane and 225 km from Piraeus.",
    "mitigation": "Even without damage, inland transport and terminal systems slow for a week or more. Check the port's status before the next booking.",
-   "category": "environmental"
-  },
-  {
-   "id": "gdacs-1028333-1",
-   "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1028333&episodeid=1&eventtype=DR",
-   "date": "2026-08-21",
-   "updated": "2026-12-30",
-   "kind": "drought",
-   "title": "Algeria-2026",
-   "place": "Algeria",
-   "lat": 36.416,
-   "lon": 4.478,
-   "lane": "asia-europe",
-   "lane_name": "Asia to Europe via Suez",
-   "lane_km": 46,
-   "port": "Antwerp",
-   "port_km": 1651,
-   "alert": "Green",
-   "score": 11.3,
-   "level": "Low",
-   "basis": "Green alert drought from GDACS, 46 km from the Asia to Europe via Suez lane and 1651 km from Antwerp.",
-   "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
    "category": "environmental"
   },
   {
