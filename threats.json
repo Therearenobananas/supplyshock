@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-31T22:43:41+00:00",
+ "generated_at": "2027-01-01T13:50:10+00:00",
  "index": {
   "value": 85,
   "band": "High",
   "counts": {
    "High": 10,
    "Elevated": 0,
-   "Moderate": 0,
-   "Low": 2
+   "Moderate": 1,
+   "Low": 4
   },
-  "events": 12,
+  "events": 15,
   "by_category": {
-   "environmental": 2,
-   "political": 9,
-   "economic": 1
+   "environmental": 5,
+   "political": 10,
+   "economic": 0
   }
  },
  "radius_km": {
@@ -42,9 +42,9 @@
    "id": "trans-pacific-north",
    "name": "Trans-Pacific north",
    "detail": "Shanghai and Ningbo to Los Angeles and Long Beach",
-   "level": "High",
+   "level": null,
    "counts": {
-    "High": 1,
+    "High": 0,
     "Elevated": 0,
     "Moderate": 0,
     "Low": 0
@@ -52,9 +52,9 @@
    "by_category": {
     "environmental": 0,
     "political": 0,
-    "economic": 1
+    "economic": 0
    },
-   "events": 1
+   "events": 0
   },
   {
    "id": "trans-pacific-south",
@@ -80,17 +80,17 @@
    "detail": "Shanghai and Singapore through Malacca, the Gulf of Aden, the Red Sea and Suez to Rotterdam",
    "level": "High",
    "counts": {
-    "High": 9,
+    "High": 10,
     "Elevated": 0,
     "Moderate": 0,
-    "Low": 2
+    "Low": 4
    },
    "by_category": {
-    "environmental": 2,
-    "political": 9,
+    "environmental": 4,
+    "political": 10,
     "economic": 0
    },
-   "events": 11
+   "events": 14
   },
   {
    "id": "trans-atlantic",
@@ -114,19 +114,19 @@
    "id": "asia-us-east",
    "name": "Asia to US East via Panama",
    "detail": "Yantian across the Pacific, through the Panama Canal, up to New York",
-   "level": null,
+   "level": "Moderate",
    "counts": {
     "High": 0,
     "Elevated": 0,
-    "Moderate": 0,
+    "Moderate": 1,
     "Low": 0
    },
    "by_category": {
-    "environmental": 0,
+    "environmental": 1,
     "political": 0,
     "economic": 0
    },
-   "events": 0
+   "events": 1
   },
   {
    "id": "middle-east-asia",
@@ -149,14 +149,14 @@
  ],
  "threats": [
   {
-   "id": "news-987945278453",
-   "source": "Ijr",
-   "source_url": "https://ijr.com/discover/coalition-reports-removing-26-mines-threatening-shipping-b5d3de7d",
-   "date": "2026-12-31",
-   "updated": "2026-12-31",
+   "id": "news-658237294195",
+   "source": "Themedialine",
+   "source_url": "https://themedialine.org/headlines/saudi-led-coalition-clears-26-suspected-houthi-naval-mines-from-red-sea-shipping-routes/",
+   "date": "2027-01-01",
+   "updated": "2027-01-01",
    "kind": "conflict",
    "category": "political",
-   "title": "Coalition says it removed 26 Houthi mines from Red Sea shipping routes",
+   "title": "Saudi-Led Coalition Clears 26 Suspected Houthi Naval Mines From Red Sea Shipping Routes",
    "place": "Red Sea",
    "lat": 15.0,
    "lon": 41.0,
@@ -168,11 +168,11 @@
    "alert": "reported",
    "score": 85.2,
    "level": "High",
-   "basis": "Reported by Ijr on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "basis": "Reported by Themedialine on 2027-01-01: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-847961604455",
+   "id": "news-219844191060",
    "source": "Arise",
    "source_url": "https://www.arise.tv/houthis-claim-attacks-on-saudi-energy-facilities-threaten-red-sea-ports/",
    "date": "2026-12-30",
@@ -195,7 +195,53 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-266522651804",
+   "id": "news-772782400786",
+   "source": "Thedefensepost",
+   "source_url": "https://thedefensepost.com/2026/12/31/houthis-have-begun-mining-southern-red-sea-shipping-lanes-coalition-says/",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
+   "kind": "conflict",
+   "category": "political",
+   "title": "Houthis Have Begun Mining Southern Red Sea Shipping Lanes, Coalition Says",
+   "place": "Red Sea",
+   "lat": 15.0,
+   "lon": 41.0,
+   "lane": "asia-europe",
+   "lane_name": "Asia to Europe via Suez",
+   "lane_km": 33,
+   "port": "Jebel Ali",
+   "port_km": 1840,
+   "alert": "reported",
+   "score": 85.2,
+   "level": "High",
+   "basis": "Reported by Thedefensepost on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
+  },
+  {
+   "id": "news-193431005095",
+   "source": "Ijr",
+   "source_url": "https://ijr.com/discover/coalition-reports-removing-26-mines-threatening-shipping-b5d3de7d",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
+   "kind": "conflict",
+   "category": "political",
+   "title": "Coalition says it removed 26 Houthi mines from Red Sea shipping routes",
+   "place": "Red Sea",
+   "lat": 15.0,
+   "lon": 41.0,
+   "lane": "asia-europe",
+   "lane_name": "Asia to Europe via Suez",
+   "lane_km": 33,
+   "port": "Jebel Ali",
+   "port_km": 1840,
+   "alert": "reported",
+   "score": 85.2,
+   "level": "High",
+   "basis": "Reported by Ijr on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
+  },
+  {
+   "id": "news-683732474334",
    "source": "Israelnationalnews",
    "source_url": "https://www.israelnationalnews.com/news/440068",
    "date": "2026-12-31",
@@ -218,7 +264,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-147779517540",
+   "id": "news-290440740695",
    "source": "Khaama",
    "source_url": "https://www.khaama.com/houthis-threaten-saudi-red-sea-ports/",
    "date": "2026-12-29",
@@ -241,14 +287,14 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-981223220006",
-   "source": "Timesofisrael",
-   "source_url": "https://www.timesofisrael.com/liveblog_entry/saudi-led-coalition-says-houthis-have-begun-laying-naval-mines-in-southern-red-sea/",
+   "id": "news-840357678632",
+   "source": "Reuters",
+   "source_url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/",
    "date": "2026-12-31",
    "updated": "2026-12-31",
    "kind": "conflict",
    "category": "political",
-   "title": "Saudi-led coalition says Houthis have begun laying naval mines in southern Red Sea",
+   "title": "Saudi-led coalition says Yemen's Houthis have begun laying naval mines in southern Red Sea",
    "place": "Red Sea",
    "lat": 15.0,
    "lon": 41.0,
@@ -260,11 +306,11 @@
    "alert": "reported",
    "score": 85.2,
    "level": "High",
-   "basis": "Reported by Timesofisrael on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
+   "basis": "Reported by Reuters on 2026-12-31: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-168827384312",
+   "id": "news-917324241302",
    "source": "Thedefensepost",
    "source_url": "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/",
    "date": "2026-12-27",
@@ -287,30 +333,7 @@
    "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
   },
   {
-   "id": "news-168497852699",
-   "source": "Arabtimesonline",
-   "source_url": "https://www.arabtimesonline.com/news/iran-backed-houthis-demand-evacuation-of-all-saudi-red-sea-ports/",
-   "date": "2026-12-29",
-   "updated": "2026-12-29",
-   "kind": "conflict",
-   "category": "political",
-   "title": "Iran-Backed Houthis Demand Evacuation of All Saudi Red Sea Ports",
-   "place": "Red Sea",
-   "lat": 15.0,
-   "lon": 41.0,
-   "lane": "asia-europe",
-   "lane_name": "Asia to Europe via Suez",
-   "lane_km": 33,
-   "port": "Jebel Ali",
-   "port_km": 1840,
-   "alert": "reported",
-   "score": 85.2,
-   "level": "High",
-   "basis": "Reported by Arabtimesonline on 2026-12-29: a conflict story naming Red Sea, which sits 33 km from the Asia to Europe via Suez lane and 1840 km from Jebel Ali. This is a news report, not an official alert.",
-   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
-  },
-  {
-   "id": "news-913603957005",
+   "id": "news-46956716911",
    "source": "Maritime-Executive",
    "source_url": "https://maritime-executive.com/article/suez-canal-to-increase-transit-surcharges-in-2027-as-ship-volumes-rise",
    "date": "2026-12-31",
@@ -333,7 +356,7 @@
    "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
   },
   {
-   "id": "news-7816428381",
+   "id": "news-8763793593",
    "source": "Riotimesonline",
    "source_url": "https://www.riotimesonline.com/egypt-suez-canal-toll-surcharges-rise-march-2027/",
    "date": "2026-12-26",
@@ -356,27 +379,27 @@
    "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
   },
   {
-   "id": "news-362842718031",
-   "source": "Finance",
-   "source_url": "https://finance.yahoo.com/markets/stocks/articles/3-shipping-stocks-direct-exposure-090749088.html",
-   "date": "2026-12-30",
+   "id": "gdacs-1023877-19",
+   "source": "GDACS",
+   "source_url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR",
+   "date": "2026-04-21",
    "updated": "2026-12-30",
-   "kind": "tariff change",
-   "category": "economic",
-   "title": "3 Shipping Stocks With Direct Exposure To Container Volume Growth",
-   "place": "Long Beach",
-   "lat": 33.75,
-   "lon": -118.2,
-   "lane": "trans-pacific-north",
-   "lane_name": "Trans-Pacific north",
-   "lane_km": 6,
-   "port": "Long Beach",
-   "port_km": 0,
-   "alert": "reported",
-   "score": 60.0,
-   "level": "High",
-   "basis": "Reported by Finance on 2026-12-30: a tariff change story naming Long Beach, which sits 6 km from the Trans-Pacific north lane and 0 km from Long Beach. This is a news report, not an official alert.",
-   "mitigation": "A tariff change moves the landed cost on this lane. Rerun the model with the new rate before the next purchase order, and check whether the origin can be shifted."
+   "kind": "drought",
+   "title": "Northern South America, Panama Isthmus-2026",
+   "place": "Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad & Tobago, Venezuela",
+   "lat": 9.161,
+   "lon": -79.547,
+   "lane": "asia-us-east",
+   "lane_name": "Asia to US East via Panama",
+   "lane_km": 3,
+   "port": "Panama",
+   "port_km": 17,
+   "alert": "Orange",
+   "score": 24.4,
+   "level": "Moderate",
+   "basis": "Orange alert drought from GDACS, 3 km from the Asia to US East via Panama lane and 17 km from Panama.",
+   "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1585208-1755376",
@@ -422,6 +445,52 @@
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 230 km from the Asia to Europe via Suez lane and 225 km from Piraeus.",
    "mitigation": "Even without damage, inland transport and terminal systems slow for a week or more. Check the port's status before the next booking.",
+   "category": "environmental"
+  },
+  {
+   "id": "gdacs-1028333-1",
+   "source": "GDACS",
+   "source_url": "https://www.gdacs.org/report.aspx?eventid=1028333&episodeid=1&eventtype=DR",
+   "date": "2026-08-21",
+   "updated": "2026-12-30",
+   "kind": "drought",
+   "title": "Algeria-2026",
+   "place": "Algeria",
+   "lat": 36.416,
+   "lon": 4.478,
+   "lane": "asia-europe",
+   "lane_name": "Asia to Europe via Suez",
+   "lane_km": 46,
+   "port": "Antwerp",
+   "port_km": 1651,
+   "alert": "Green",
+   "score": 11.3,
+   "level": "Low",
+   "basis": "Green alert drought from GDACS, 46 km from the Asia to Europe via Suez lane and 1651 km from Antwerp.",
+   "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
+   "category": "environmental"
+  },
+  {
+   "id": "gdacs-1018545-25",
+   "source": "GDACS",
+   "source_url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=25&eventtype=DR",
+   "date": "2026-03-21",
+   "updated": "2026-12-30",
+   "kind": "drought",
+   "title": "South-East Asia-2026",
+   "place": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Vietnam",
+   "lat": 13.746,
+   "lon": 107.999,
+   "lane": "asia-europe",
+   "lane_name": "Asia to Europe via Suez",
+   "lane_km": 331,
+   "port": "Hong Kong",
+   "port_km": 1155,
+   "alert": "Orange",
+   "score": 11.3,
+   "level": "Low",
+   "basis": "Orange alert drought from GDACS, 331 km from the Asia to Europe via Suez lane and 1155 km from Hong Kong.",
+   "mitigation": "Drought rarely stops a shipment but it raises power and water costs at the terminals. Worth a line in the quarterly review, not an action today.",
    "category": "environmental"
   },
   {
