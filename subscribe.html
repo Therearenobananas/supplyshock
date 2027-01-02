@@ -139,10 +139,10 @@
   planSelect.addEventListener("change", refresh);
   refresh();
 
-  document.getElementById("checkout").addEventListener("submit", function (event) {
-    event.preventDefault();
+  function goToCheckout() {
     var plan = cfg.plans[planSelect.value];
-    var email = document.getElementById("email").value.trim();
+    var emailField = document.getElementById("email");
+    var email = emailField ? emailField.value.trim() : "";
     if (!plan.paymentLink) {
       document.getElementById("modal").classList.add("open");
       return;
@@ -155,7 +155,19 @@
       url += (url.indexOf("?") === -1 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(email);
     }
     window.location.href = url;
+  }
+
+  document.getElementById("checkout").addEventListener("submit", function (event) {
+    event.preventDefault();
+    goToCheckout();
   });
+  var buyButton = document.getElementById("buy");
+  if (buyButton) {
+    buyButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      goToCheckout();
+    });
+  }
 
   document.getElementById("modal-close").addEventListener("click", function () {
     document.getElementById("modal").classList.remove("open");
