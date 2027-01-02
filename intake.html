@@ -69,6 +69,11 @@ pre{background:#0b0a09;border:1px solid var(--line);padding:14px;overflow:auto;m
 .owner{display:none;border:1px solid var(--gold-dim);color:var(--gold);padding:10px 14px;
   font-size:13px;margin-bottom:20px;border-radius:2px}
 .owner[data-on="true"]{display:block}
+.warn{display:none;border:1px solid var(--gold-dim);color:var(--gold);padding:12px 16px;
+  margin:0 0 16px;border-radius:2px;font-size:14px}
+.warn[data-show="true"]{display:block}
+.warn p{margin:0 0 8px}
+.warn p:last-child{margin:0}
 .sent{border:1px solid var(--ok);padding:18px 20px;border-radius:2px;margin-top:20px;display:none}
 .sent[data-show="true"]{display:block}
 footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);font-size:13px}
@@ -214,6 +219,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     <section class="step" data-step="6">
       <h2>Review</h2>
       <p class="hint">This is exactly what we receive. Check it, then send it.</p>
+      <div class="warn" id="quote-warnings"></div>
       <pre id="preview"></pre>
       <p class="error" id="err-final"></p>
       <div class="nav-row">
@@ -399,11 +405,12 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     });
     rows("#quotes-table").forEach(function (tr) {
       var select = tr.querySelector('[data-field="product"]');
+      if (!select) return;
       var keep = select.value;
-      select.innerHTML = products.map(function (p) {
+      select.innerHTML = '<option value="">Choose the line</option>' + products.map(function (p) {
         return '<option value="' + esc(p.id) + '">' + esc(p.name) + "</option>";
       }).join("");
-      if (keep) select.value = keep;
+      select.value = keep && products.some(function (p) { return p.id === keep; }) ? keep : "";
     });
   }
 
@@ -457,6 +464,8 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     }
     if (step === 5) {
       rows("#quotes-table").forEach(function (tr, index) {
+        var line = tr.querySelector('[data-field="product"]');
+        if (line && !line.value) problems.push("Quote " + (index + 1) + " has to say which line it is for.");
         if (!val(tr, "name")) problems.push("Quote " + (index + 1) + " needs the factory's name.");
         if (!n(tr, "unitCost")) problems.push("Quote " + (index + 1) + " needs their unit cost.");
       });
@@ -561,7 +570,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
         unitCost: n(tr, "unitCost"),
         lead: Math.max(1, Math.round(n(tr, "lead") || 4))
       };
-    }).filter(function (quote) { return quote.name && quote.unitCost > 0; });
+    }).filter(function (quote) { return quote.product && quote.name && quote.unitCost > 0; });
 
     quotes.forEach(function (quote, index) {
       var id = "quote-" + slug(quote.name) + "-" + index;
@@ -682,8 +691,36 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     };
   }
 
+  function quoteWarnings() {
+    var warnings = [];
+    rows("#quotes-table").forEach(function (tr) {
+      var line = tr.querySelector('[data-field="product"]');
+      var name = val(tr, "name");
+      var quoted = n(tr, "unitCost");
+      if (!line || !line.value || !name || !quoted) return;
+      var productRow = rows("#products-table").filter(function (row) {
+        return slug(val(row, "name")) === line.value;
+      })[0];
+      var paid = productRow ? n(productRow, "cost") : 0;
+      if (!paid) return;
+      var ratio = quoted / paid;
+      if (ratio < 0.6) {
+        warnings.push(name + " is quoted at " + quoted + " against the " + paid + " you pay today for that line. " +
+          "That is far below it, so check the line, the currency and what the quote includes.");
+      } else if (ratio > 2) {
+        warnings.push(name + " is quoted at " + quoted + " against the " + paid + " you pay today for that line. " +
+          "That is far above it, so check the quote is for the same product and volume.");
+      }
+    });
+    return warnings;
+  }
+
   function renderPreview() {
     document.getElementById("preview").textContent = JSON.stringify(build(), null, 2);
+    var box = document.getElementById("quote-warnings");
+    var warnings = quoteWarnings();
+    box.innerHTML = warnings.map(function (text) { return "<p>" + esc(text) + "</p>"; }).join("");
+    box.dataset.show = warnings.length ? "true" : "false";
   }
 
   document.getElementById("download").addEventListener("click", function () {
