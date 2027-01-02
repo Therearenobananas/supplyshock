@@ -19,18 +19,13 @@ window.SITE_CONFIG = {
   demoUrl: "https://therearenobananas.github.io/supply-shock/",
   siteUrl: "https://therearenobananas.github.io/supplyshock/",
   turnaround: "five business days",
+  trialDays: 30,                              // free trial on the subscription, card taken at checkout
   plans: {
-    review: {
-      name: "Shock Review",
-      price: 1450,
-      cadence: "one-off",
-      paymentLink: "https://buy.stripe.com/eVq6oA4xhbip11ub1b1kA01"
-    },
     monitor: {
       name: "Risk Monitor",
-      price: 725,
+      price: 119,
       cadence: "per month",
-      paymentLink: "https://buy.stripe.com/5kQbIU0h186d6lOglv1kA00"
+      paymentLink: "https://buy.stripe.com/fZu6oAbZJ0DL9y07OZ1kA02"
     }
   }
 };
