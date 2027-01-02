@@ -506,7 +506,12 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       });
       if (!lane) lane = laneRows.length ? slug(val(laneRows[0], "name")) : Object.keys(lanes)[0];
       var weekly = n(tr, "weekly") || 1;
-      var onHand = n(tr, "onHand") || Math.round(weekly * 12);
+      // Stock policy has to cover the lead time, or the model starves the line
+      // before the first order can land. Lead plus transit plus two weeks of safety.
+      var leadWeeks = (suppliers[supplier] ? suppliers[supplier].lead_time_weeks : 4)
+                    + (lanes[lane] ? lanes[lane].transit_weeks : 4);
+      var cover = Math.max(4, Math.round(leadWeeks + 2));
+      var onHand = n(tr, "onHand") || Math.round(weekly * (cover + 4));
       products.push({
         id: slug(name),
         name: name,
@@ -518,7 +523,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
         lane: lane,
         inventory: {
           on_hand: Math.round(onHand),
-          reorder_point: Math.round(weekly * 8),
+          reorder_point: Math.round(weekly * cover),
           order_quantity: Math.max(1, Math.round(weekly * 4)),
           holding_cost_per_unit_week: Number(((n(tr, "cost") * 0.22) / 52).toFixed(2)),
           stockout_penalty_per_unit: 0
