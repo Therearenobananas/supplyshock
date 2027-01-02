@@ -440,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
         if (!n(tr, "price")) problems.push("Line " + (index + 1) + " needs a price.");
         if (!n(tr, "cost")) problems.push("Line " + (index + 1) + " needs a unit cost.");
       });
-      show("err-products", problems);
+      showError("err-products", problems);
     }
     if (step === 2) {
       if (rows("#suppliers-table").length === 0) problems.push("Add at least one factory.");
@@ -455,12 +455,12 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
         if (!n(tr, "transit")) problems.push("Route " + (index + 1) + " needs a transit time.");
         if (!val(tr, "country")) problems.push("Route " + (index + 1) + " needs the country it ships from.");
       });
-      show("err-network", problems);
+      showError("err-network", problems);
     }
     if (step === 3) {
       if (!n(document.getElementById("revenue"), null)) problems.push("Sales a year is required.");
       if (!n(document.getElementById("fixedCosts"), null)) problems.push("Fixed costs are required.");
-      show("err-year", problems);
+      showError("err-year", problems);
     }
     if (step === 5) {
       rows("#quotes-table").forEach(function (tr, index) {
@@ -469,14 +469,14 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
         if (!val(tr, "name")) problems.push("Quote " + (index + 1) + " needs the factory's name.");
         if (!n(tr, "unitCost")) problems.push("Quote " + (index + 1) + " needs their unit cost.");
       });
-      show("err-final", problems);
+      showError("err-final", problems);
     }
     return problems.length === 0;
   }
 
   function fieldNumber(id) { return Number(String(document.getElementById(id).value).replace(/[^0-9.\-]/g, "") || 0); }
 
-  function show(id, problems) {
+  function showError(id, problems) {
     var box = document.getElementById(id);
     if (!box) return;
     box.textContent = problems.join(" ");
@@ -734,7 +734,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
 
   document.getElementById("submit").addEventListener("click", function () {
     if (!validate(0) || !validate(1) || !validate(2) || !validate(3) || !validate(5)) {
-      show(6, ["Something above still needs a number. Step back through the form and the red notes will show what."]);
+      showError("err-final", ["Something above still needs a number. Step back through the form and the red notes will show what."]);
       return;
     }
     var payload = build();
