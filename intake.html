@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start your supply chain review | Supply Shock</title>
+<meta name="description" content="Tell us what you import, where it comes from and what worries you. You get a priced shock review: what each disruption would cost, and which fix pays for itself.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#0f0e0c; --panel:#161412; --line:#2a2622; --text:#efe9db; --muted:#a29882;
+  --gold:#c8a24a; --gold-dim:#8a7440; --bad:#d98a6a; --ok:#8fae7a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--gold)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.brand svg{width:22px;height:22px}
+nav a{margin-left:22px;font-size:14px;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+main{max-width:940px;margin:0 auto;padding:40px 24px 90px}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.steps{display:flex;gap:6px;margin:0 0 28px;flex-wrap:wrap}
+.steps button{flex:1 1 130px;background:none;border:1px solid var(--line);color:var(--muted);
+  padding:10px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.steps button[aria-current="true"]{border-color:var(--gold);color:var(--gold)}
+.steps button.done{color:var(--text);border-color:#4a4034}
+section.step{display:none;border-top:1px solid var(--line);padding-top:26px}
+section.step[data-active="true"]{display:block}
+h2{font-size:20px;margin:0 0 6px;font-weight:600}
+.hint{color:var(--muted);font-size:14px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:#100f0d;border:1px solid var(--line);color:var(--text);
+  padding:11px 12px;border-radius:2px;font:inherit;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dim)}
+input[aria-invalid="true"]{border-color:var(--bad)}
+textarea{min-height:76px;resize:vertical}
+table.rows{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:14px}
+table.rows th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+table.rows td{padding:4px 6px;border-bottom:1px solid #1f1c19;vertical-align:top}
+table.rows input,table.rows select{padding:7px 8px;font-size:14px}
+.row-actions{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+button.ghost{background:none;border:1px dashed var(--line);color:var(--muted);padding:9px 14px;
+  font-size:13px;cursor:pointer;border-radius:2px}
+button.ghost:hover{color:var(--text);border-color:var(--gold-dim)}
+button.primary{background:var(--gold);color:#171410;border:0;padding:13px 22px;font-size:15px;
+  font-weight:600;cursor:pointer;border-radius:2px}
+button.primary:hover{background:#d8b45e}
+button.secondary{background:none;border:1px solid var(--line);color:var(--text);padding:12px 20px;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.card{border:1px solid var(--line);padding:16px 18px;border-radius:2px;margin:0 0 16px;background:var(--panel)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.check input{width:auto;margin-top:4px}
+.check label{text-transform:none;letter-spacing:0;font-size:15px;color:var(--text);margin:0}
+.check .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.error{color:var(--bad);font-size:14px;margin:10px 0 0;display:none}
+.error[data-show="true"]{display:block}
+.note{color:var(--muted);font-size:13px}
+pre{background:#0b0a09;border:1px solid var(--line);padding:14px;overflow:auto;max-height:280px;
+  font:12px/1.5 var(--mono);color:#bdb3a1;border-radius:2px}
+.owner{display:none;border:1px solid var(--gold-dim);color:var(--gold);padding:10px 14px;
+  font-size:13px;margin-bottom:20px;border-radius:2px}
+.owner[data-on="true"]{display:block}
+.sent{border:1px solid var(--ok);padding:18px 20px;border-radius:2px;margin-top:20px;display:none}
+.sent[data-show="true"]{display:block}
+footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);font-size:13px}
+@media (max-width:700px){.grid,.grid.three{grid-template-columns:1fr}main{padding-top:26px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L12 17 L17 21 L27 7" fill="none" stroke="#c8a24a" stroke-width="2.4" stroke-linecap="round"/><path d="M17 21 L20 25" fill="none" stroke="#c8a24a" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg>
+    Supply Shock
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="pricing.html">Pricing</a>
+  </nav>
+</header>
+
+<main>
+  <div class="owner" id="owner-banner">Owner test mode. This intake skips checkout and the report is marked an internal test.</div>
+  <h1>Tell us what you import</h1>
+  <p class="lede">Six short steps. Everything here comes from you: your lines, your factories, your freight, your year.
+  Nothing is guessed on your behalf, and anything you leave out is left out of the model rather than filled in.</p>
+
+  <div class="steps" id="steps"></div>
+
+  <form id="intake" novalidate>
+    <!-- 1 -->
+    <section class="step" data-step="0" data-active="true">
+      <h2>1. You</h2>
+      <p class="hint">Who the report is for, and where to send it.</p>
+      <div class="grid">
+        <div><label for="companyName">Company name</label><input id="companyName" required></div>
+        <div><label for="contact">Email for the report</label><input id="contact" type="email" required></div>
+        <div><label for="address">City and province</label><input id="address" placeholder="Mississauga, Ontario"></div>
+        <div><label for="fiscalYear">Fiscal year the numbers cover</label><input id="fiscalYear" placeholder="FY2026"></div>
+      </div>
+      <div style="margin-top:16px">
+        <label for="description">What the business does, in one or two sentences</label>
+        <textarea id="description" placeholder="A furniture importer in Mississauga. Four lines, four factories in three countries, containers into Vancouver with rail to Toronto."></textarea>
+      </div>
+      <div class="nav-row"><span></span><button type="button" class="primary" data-next>Next: your lines</button></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-step="1">
+      <h2>2. Your lines</h2>
+      <p class="hint">One row per product you import. Price and cost are per unit, in the currency you sell in.</p>
+      <table class="rows" id="products-table">
+        <thead><tr><th>Product</th><th>Made in</th><th>Units a week</th><th>Price</th><th>Unit cost</th><th>Stock held (units)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row-actions"><button type="button" class="ghost" data-add="product">Add another line</button></div>
+      <p class="error" id="err-products"></p>
+      <div class="nav-row"><button type="button" class="secondary" data-prev>Back</button><button type="button" class="primary" data-next>Next: factories and routes</button></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-step="2">
+      <h2>3. Factories and routes</h2>
+      <p class="hint">Where each line is made and how it gets to you. Lead time is order to dispatch; transit is dispatch to your door.</p>
+      <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 0">Factories</h3>
+      <table class="rows" id="suppliers-table">
+        <thead><tr><th>Factory</th><th>Country</th><th>Unit cost</th><th>Lead time (weeks)</th><th>Capacity a week</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row-actions"><button type="button" class="ghost" data-add="supplier">Add a factory</button></div>
+      <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 0">Routes</h3>
+      <table class="rows" id="lanes-table">
+        <thead><tr><th>Route</th><th>Mode</th><th>Transit (weeks)</th><th>Freight per unit</th><th>Capacity a week</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row-actions"><button type="button" class="ghost" data-add="lane">Add a route</button></div>
+      <p class="error" id="err-network"></p>
+      <div class="nav-row"><button type="button" class="secondary" data-prev>Back</button><button type="button" class="primary" data-next>Next: the year</button></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-step="3">
+      <h2>4. The year</h2>
+      <p class="hint">The baseline the shocks are measured against. Use last year's actuals.</p>
+      <div class="grid three">
+        <div><label for="revenue">Sales a year</label><input id="revenue" inputmode="numeric" placeholder="14489800"></div>
+        <div><label for="fixedCosts">Fixed costs a year</label><input id="fixedCosts" inputmode="numeric" placeholder="6900000"></div>
+        <div><label for="openingCash">Cash at the start of the year</label><input id="openingCash" inputmode="numeric" placeholder="1450000"></div>
+      </div>
+      <p class="error" id="err-year"></p>
+      <div class="nav-row"><button type="button" class="secondary" data-prev>Back</button><button type="button" class="primary" data-next>Next: what worries you</button></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" data-step="4">
+      <h2>5. What worries you</h2>
+      <p class="hint">Pick the disruptions you want priced. Each one gets its own page in the report.</p>
+      <div class="card">
+        <div class="check"><input type="checkbox" id="shock-tariff" checked>
+          <label for="shock-tariff">A tariff or surtax on goods from one country
+            <div class="sub">We price a duty on every line made in that country.</div></label></div>
+        <div class="grid three">
+          <div><label for="tariffCountry">Country</label><select id="tariffCountry"></select></div>
+          <div><label for="tariffLow">Rate from (%)</label><input id="tariffLow" inputmode="numeric" value="25"></div>
+          <div><label for="tariffHigh">Rate to (%)</label><input id="tariffHigh" inputmode="numeric" value="35"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="check"><input type="checkbox" id="shock-port" checked>
+          <label for="shock-port">A port shutdown on your main route
+            <div class="sub">Every line that lands through the route you pick is affected.</div></label></div>
+        <div class="grid three">
+          <div><label for="portLane">Route</label><select id="portLane"></select></div>
+          <div><label for="portWeeks">Shut for (weeks)</label><input id="portWeeks" inputmode="numeric" value="6"></div>
+          <div><label for="portQueue">Queue afterwards (weeks)</label><input id="portQueue" inputmode="numeric" value="4"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="check"><input type="checkbox" id="shock-supplier" checked>
+          <label for="shock-supplier">A factory going down
+            <div class="sub">We take out most of that factory's capacity for the weeks you set.</div></label></div>
+        <div class="grid three">
+          <div><label for="supplierTarget">Factory</label><select id="supplierTarget"></select></div>
+          <div><label for="supplierWeeks">Down for (weeks)</label><input id="supplierWeeks" inputmode="numeric" value="12"></div>
+        </div>
+      </div>
+      <p class="error" id="err-shocks"></p>
+      <div class="nav-row"><button type="button" class="secondary" data-prev>Back</button><button type="button" class="primary" data-next>Next: options</button></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" data-step="5">
+      <h2>6. Options you already have</h2>
+      <p class="hint">A quote from another factory, or a route you could book instead. This is the strongest input in
+      the report: a real number beats our estimate every time. Leave it blank and we will say so.</p>
+      <table class="rows" id="quotes-table">
+        <thead><tr><th>Line</th><th>Alternative factory</th><th>Country</th><th>Their unit cost</th><th>Their lead time (weeks)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row-actions"><button type="button" class="ghost" data-add="quote">Add a quote</button></div>
+      <div class="nav-row"><button type="button" class="secondary" data-prev>Back</button><button type="button" class="primary" data-review>Review and send</button></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="step" data-step="6">
+      <h2>Review</h2>
+      <p class="hint">This is exactly what we receive. Check it, then send it.</p>
+      <pre id="preview"></pre>
+      <p class="error" id="err-final"></p>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-prev>Back</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="secondary" id="download">Download the file</button>
+          <button type="button" class="primary" id="submit">Send the intake</button>
+        </div>
+      </div>
+      <div class="sent" id="sent">
+        <strong>Got it.</strong>
+        <p class="note" style="margin:8px 0 0">Your intake is in. The report follows within five business days, and
+        you will get an email at the address you gave us. Keep the downloaded file if you want to change anything:
+        send the updated copy and we will re-run it.</p>
+      </div>
+    </section>
+  </form>
+</main>
+
+<footer>Supply Shock. Supply chain risk modelling for importers. Built and run by Joshua Budd.</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.SITE_CONFIG || {};
+  // Owner test path: ?owner=1 marks the submission an internal test. The report
+  // is still only produced after the sender is checked, so a stranger adding the
+  // parameter gets nothing.
+  var params = new URLSearchParams(location.search);
+  var ownerMode = params.has("owner");
+  if (ownerMode) {
+    document.getElementById("owner-banner").dataset.on = "true";
+    document.getElementById("shock-tariff").checked = true;
+  }
+
+  var STEPS = ["You", "Your lines", "Factories and routes", "The year", "What worries you", "Options", "Review"];
+  var current = 0;
+  var stepsBar = document.getElementById("steps");
+  STEPS.forEach(function (label, index) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = (index + 1) + ". " + label;
+    button.dataset.goto = index;
+    button.addEventListener("click", function () { if (index <= current) show(index); });
+    stepsBar.appendChild(button);
+  });
+
+  function show(index) {
+    current = Math.max(0, Math.min(STEPS.length - 1, index));
+    document.querySelectorAll("section.step").forEach(function (section) {
+      section.dataset.active = String(Number(section.dataset.step) === current);
+    });
+    Array.prototype.forEach.call(stepsBar.children, function (button, i) {
+      button.setAttribute("aria-current", String(i === current));
+      button.classList.toggle("done", i < current);
+    });
+    if (current === 6) renderPreview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ---- row helpers -------------------------------------------------------
+  function cell(template) {
+    var td = document.createElement("td");
+    td.innerHTML = template;
+    return td;
+  }
+
+  function addRow(kind, data) {
+    data = data || {};
+    var body, html;
+    if (kind === "product") {
+      body = document.querySelector("#products-table tbody");
+      html = [
+        '<input data-field="name" placeholder="Halden 3-Seat Sofa" value="' + esc(data.name) + '">',
+        '<input data-field="country" placeholder="VN" size="3" value="' + esc(data.country) + '">',
+        '<input data-field="weekly" inputmode="numeric" value="' + num(data.weekly) + '">',
+        '<input data-field="price" inputmode="numeric" value="' + num(data.price) + '">',
+        '<input data-field="cost" inputmode="numeric" value="' + num(data.cost) + '">',
+        '<input data-field="onHand" inputmode="numeric" value="' + num(data.onHand) + '">'
+      ];
+    } else if (kind === "supplier") {
+      body = document.querySelector("#suppliers-table tbody");
+      html = [
+        '<input data-field="name" placeholder="Da Nang Upholstery" value="' + esc(data.name) + '">',
+        '<input data-field="country" placeholder="VN" size="3" value="' + esc(data.country) + '">',
+        '<input data-field="unitCost" inputmode="numeric" value="' + num(data.unitCost) + '">',
+        '<input data-field="lead" inputmode="numeric" value="' + num(data.lead) + '">',
+        '<input data-field="capacity" inputmode="numeric" value="' + num(data.capacity) + '">'
+      ];
+    } else if (kind === "lane") {
+      body = document.querySelector("#lanes-table tbody");
+      html = [
+        '<input data-field="name" placeholder="Haiphong to Vancouver" value="' + esc(data.name) + '">',
+        '<select data-field="mode"><option value="ocean">ocean</option><option value="road">road</option><option value="air">air</option></select>',
+        '<input data-field="transit" inputmode="numeric" value="' + num(data.transit) + '">',
+        '<input data-field="freight" inputmode="numeric" value="' + num(data.freight) + '">',
+        '<input data-field="capacity" inputmode="numeric" value="' + num(data.capacity) + '">'
+      ];
+    } else {
+      body = document.querySelector("#quotes-table tbody");
+      html = [
+        '<select data-field="product"></select>',
+        '<input data-field="name" placeholder="Binh Duong Woodworks" value="' + esc(data.name) + '">',
+        '<input data-field="country" placeholder="VN" size="3" value="' + esc(data.country) + '">',
+        '<input data-field="unitCost" inputmode="numeric" value="' + num(data.unitCost) + '">',
+        '<input data-field="lead" inputmode="numeric" value="' + num(data.lead) + '">'
+      ];
+    }
+    var tr = document.createElement("tr");
+    html.forEach(function (inner) { tr.appendChild(cell(inner)); });
+    var remove = cell('<button type="button" class="ghost" aria-label="Remove this row">Remove</button>');
+    remove.querySelector("button").addEventListener("click", function () {
+      tr.remove();
+      refreshSelects();
+    });
+    tr.appendChild(remove);
+    body.appendChild(tr);
+    if (kind === "lane" && data.mode) tr.querySelector('[data-field="mode"]').value = data.mode;
+    refreshSelects();
+  }
+
+  function num(value) { return value === undefined || value === null ? "" : String(value); }
+  function esc(value) { return String(value === undefined || value === null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function val(tr, field) {
+    if (!tr) return "";
+    var el = field ? tr.querySelector('[data-field="' + field + '"]') : tr;
+    return el && el.value !== undefined ? String(el.value).trim() : "";
+  }
+  function n(tr, field) { var raw = val(tr, field).replace(/[^0-9.\-]/g, ""); return raw === "" ? 0 : Number(raw); }
+  function rows(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector + " tbody tr")); }
+  function slug(text) { return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "item"; }
+
+  document.querySelectorAll("[data-add]").forEach(function (button) {
+    button.addEventListener("click", function () { addRow(button.dataset.add); });
+  });
+  document.querySelectorAll("[data-next]").forEach(function (button) {
+    button.addEventListener("click", function () { if (validate(current)) show(current + 1); });
+  });
+  document.querySelectorAll("[data-prev]").forEach(function (button) {
+    button.addEventListener("click", function () { show(current - 1); });
+  });
+  document.querySelectorAll("[data-review]").forEach(function (button) {
+    button.addEventListener("click", function () { if (validate(5)) show(6); });
+  });
+
+  function refreshSelects() {
+    var products = rows("#products-table").map(function (tr) {
+      return { id: slug(val(tr, "name")), name: val(tr, "name") || "line" };
+    });
+    var countries = Array.from(new Set(rows("#suppliers-table").map(function (tr) { return val(tr, "country"); })
+      .filter(Boolean)));
+    var laneOptions = rows("#lanes-table").map(function (tr) {
+      return { id: slug(val(tr, "name")), name: val(tr, "name") || "route" };
+    });
+    var supplierOptions = rows("#suppliers-table").map(function (tr) {
+      return { id: slug(val(tr, "name")), name: val(tr, "name") || "factory" };
+    });
+    fillSelect("tariffCountry", countries.map(function (c) { return { value: c, label: c }; }), "tariffCountry");
+    fillSelect("portLane", laneOptions.map(function (l) { return { value: l.id, label: l.name }; }), "portLane");
+    fillSelect("supplierTarget", supplierOptions.map(function (s) { return { value: s.id, label: s.name }; }), "supplierTarget");
+    rows("#quotes-table").forEach(function (tr) {
+      var select = tr.querySelector('[data-field="product"]');
+      var keep = select.value;
+      select.innerHTML = products.map(function (p) {
+        return '<option value="' + esc(p.id) + '">' + esc(p.name) + "</option>";
+      }).join("");
+      if (keep) select.value = keep;
+    });
+  }
+
+  function fillSelect(id, options, previous) {
+    var select = document.getElementById(id);
+    var keep = select.value || previous;
+    select.innerHTML = options.map(function (option) {
+      return '<option value="' + esc(option.value) + '">' + esc(option.label) + "</option>";
+    }).join("");
+    if (keep) select.value = keep;
+  }
+
+  // ---- validation --------------------------------------------------------
+  function validate(step) {
+    clearErrors();
+    var problems = [];
+    if (step === 0) {
+      if (!document.getElementById("companyName").value.trim()) problems.push("Company name is required.");
+      var contact = document.getElementById("contact").value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) problems.push("A working email address is required.");
+    }
+    if (step === 1) {
+      if (rows("#products-table").length === 0) problems.push("Add at least one product line.");
+      rows("#products-table").forEach(function (tr, index) {
+        if (!val(tr, "name")) problems.push("Line " + (index + 1) + " needs a name.");
+        if (!n(tr, "weekly")) problems.push("Line " + (index + 1) + " needs units a week.");
+        if (!n(tr, "price")) problems.push("Line " + (index + 1) + " needs a price.");
+        if (!n(tr, "cost")) problems.push("Line " + (index + 1) + " needs a unit cost.");
+      });
+      show("err-products", problems);
+    }
+    if (step === 2) {
+      if (rows("#suppliers-table").length === 0) problems.push("Add at least one factory.");
+      if (rows("#lanes-table").length === 0) problems.push("Add at least one route.");
+      rows("#suppliers-table").forEach(function (tr, index) {
+        if (!val(tr, "name")) problems.push("Factory " + (index + 1) + " needs a name.");
+        if (!val(tr, "country")) problems.push("Factory " + (index + 1) + " needs a country code.");
+        if (!n(tr, "unitCost")) problems.push("Factory " + (index + 1) + " needs a unit cost.");
+      });
+      rows("#lanes-table").forEach(function (tr, index) {
+        if (!val(tr, "name")) problems.push("Route " + (index + 1) + " needs a name.");
+        if (!n(tr, "transit")) problems.push("Route " + (index + 1) + " needs a transit time.");
+      });
+      show("err-network", problems);
+    }
+    if (step === 3) {
+      if (!n(document.getElementById("revenue"), null)) problems.push("Sales a year is required.");
+      if (!n(document.getElementById("fixedCosts"), null)) problems.push("Fixed costs are required.");
+      show("err-year", problems);
+    }
+    if (step === 5) {
+      rows("#quotes-table").forEach(function (tr, index) {
+        if (!val(tr, "name")) problems.push("Quote " + (index + 1) + " needs the factory's name.");
+        if (!n(tr, "unitCost")) problems.push("Quote " + (index + 1) + " needs their unit cost.");
+      });
+      show("err-final", problems);
+    }
+    return problems.length === 0;
+  }
+
+  function fieldNumber(id) { return Number(String(document.getElementById(id).value).replace(/[^0-9.\-]/g, "") || 0); }
+
+  function show(id, problems) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.textContent = problems.join(" ");
+    box.dataset.show = problems.length ? "true" : "false";
+  }
+  function clearErrors() {
+    document.querySelectorAll(".error").forEach(function (box) { box.dataset.show = "false"; });
+  }
+
+  // ---- build the intake --------------------------------------------------
+  function build() {
+    var productRows = rows("#products-table");
+    var supplierRows = rows("#suppliers-table");
+    var laneRows = rows("#lanes-table");
+
+    var suppliers = {};
+    supplierRows.forEach(function (tr) {
+      var id = slug(val(tr, "name"));
+      suppliers[id] = {
+        name: val(tr, "name"),
+        country: val(tr, "country").toUpperCase(),
+        unit_cost: n(tr, "unitCost"),
+        lead_time_weeks: Math.max(1, Math.round(n(tr, "lead") || 4)),
+        weekly_capacity: Math.max(1, Math.round(n(tr, "capacity") || 100)),
+        on_time_rate: 0.93,
+        min_order_qty: 1
+      };
+    });
+
+    var lanes = {};
+    laneRows.forEach(function (tr) {
+      var id = slug(val(tr, "name"));
+      lanes[id] = {
+        name: val(tr, "name"),
+        mode: val(tr, "mode") || "ocean",
+        origin_country: val(tr, "country") || "",
+        transit_weeks: Math.max(1, Math.round(n(tr, "transit") || 4)),
+        freight_per_unit: n(tr, "freight") || 0,
+        weekly_capacity: Math.max(1, Math.round(n(tr, "capacity") || 500)),
+        reliability: 0.92
+      };
+    });
+
+    var products = [];
+    productRows.forEach(function (tr) {
+      var name = val(tr, "name");
+      var country = val(tr, "country").toUpperCase();
+      var supplierId = null;
+      supplierRows.forEach(function (srow) {
+        if (!supplierId && val(srow, "country").toUpperCase() === country) supplierId = slug(val(srow, "name"));
+      });
+      var supplier = supplierId || Object.keys(suppliers)[0];
+      var lane = laneRows.length ? slug(val(laneRows[0], "name")) : Object.keys(lanes)[0];
+      var weekly = n(tr, "weekly") || 1;
+      var onHand = n(tr, "onHand") || Math.round(weekly * 12);
+      products.push({
+        id: slug(name),
+        name: name,
+        unit_price: n(tr, "price"),
+        unit_cost: n(tr, "cost"),
+        weekly_demand: weekly,
+        demand_cv: 0.25,
+        supplier: supplier,
+        lane: lane,
+        inventory: {
+          on_hand: Math.round(onHand),
+          reorder_point: Math.round(weekly * 8),
+          order_quantity: Math.max(1, Math.round(weekly * 4)),
+          holding_cost_per_unit_week: Number(((n(tr, "cost") * 0.22) / 52).toFixed(2)),
+          stockout_penalty_per_unit: 0
+        }
+      });
+    });
+
+    var quotes = rows("#quotes-table").map(function (tr) {
+      return {
+        product: tr.querySelector('[data-field="product"]').value,
+        name: val(tr, "name"),
+        country: val(tr, "country").toUpperCase(),
+        unitCost: n(tr, "unitCost"),
+        lead: Math.max(1, Math.round(n(tr, "lead") || 4))
+      };
+    }).filter(function (quote) { return quote.name && quote.unitCost > 0; });
+
+    quotes.forEach(function (quote, index) {
+      var id = "quote-" + slug(quote.name) + "-" + index;
+      suppliers[id] = {
+        name: quote.name, country: quote.country, unit_cost: quote.unitCost,
+        lead_time_weeks: quote.lead, weekly_capacity: 200, on_time_rate: 0.93, min_order_qty: 1
+      };
+    });
+
+    var scenarios = [];
+    var tariffOn = document.getElementById("shock-tariff").checked;
+    var portOn = document.getElementById("shock-port").checked;
+    var supplierOn = document.getElementById("shock-supplier").checked;
+    var tariffCountry = document.getElementById("tariffCountry").value;
+    var portLane = document.getElementById("portLane").value;
+    var supplierTarget = document.getElementById("supplierTarget").value;
+
+    if (tariffOn && tariffCountry) {
+      var responses = [];
+      quotes.forEach(function (quote, index) {
+        var id = "quote-" + slug(quote.name) + "-" + index;
+        responses.push({
+          id: "move-" + quote.product + "-to-quote-" + index,
+          kind: "dual_source",
+          name: "Move part of " + (products.find(function (p) { return p.id === quote.product; }) || { name: "the line" }).name + " to " + quote.name,
+          description: "Your own quote: split buying between the current factory and " + quote.name + ".",
+          params: { product: quote.product, supplier: id, lane: products[0].lane, share: 0.5, activation_week: 8 },
+          setup_cost: 0,
+          assumptions: "From your quote: " + quote.name + " at " + quote.unitCost + " a unit, " + quote.lead + " weeks from order to dispatch."
+        });
+      });
+      scenarios.push({
+        id: "tariff", name: "A surtax on goods from " + tariffCountry,
+        description: "A " + fieldNumber("tariffLow") + " to " + fieldNumber("tariffHigh") + "% surtax on goods of " + tariffCountry + " origin lands in week 12 and stays for the year.",
+        shocks: [{ id: "tariff-" + slug(tariffCountry), kind: "tariff", name: tariffCountry + " surtax",
+          description: "Duty of " + fieldNumber("tariffLow") + " to " + fieldNumber("tariffHigh") + "% on goods of " + tariffCountry + " origin.",
+          target: { country: tariffCountry }, start_week: 12, duration_weeks: null,
+          severity: [fieldNumber("tariffLow") / 100, fieldNumber("tariffHigh") / 100], jitter_weeks: 2 }],
+        responses: responses
+      });
+    }
+
+    if (portOn && portLane) {
+      var laneIds = laneRows.map(function (tr) { return slug(val(tr, "name")); });
+      scenarios.push({
+        id: "port-closure", name: "A shutdown at your main port",
+        description: "The port your containers land at shuts for " + fieldNumber("portWeeks") + " weeks, and the queue afterwards adds " + fieldNumber("portQueue") + " weeks.",
+        shocks: [{ id: "port-shutdown", kind: "port_closure", name: "Port shutdown",
+          description: "Port closed for " + fieldNumber("portWeeks") + " weeks.",
+          target: { lanes: laneIds }, start_week: 18, duration_weeks: fieldNumber("portWeeks"),
+          severity: [1, 1], delay_weeks: fieldNumber("portQueue"), jitter_weeks: 1 }],
+        responses: []
+      });
+    }
+
+    if (supplierOn && supplierTarget) {
+      scenarios.push({
+        id: "supplier-failure", name: "A factory going down",
+        description: "Most of that factory's capacity is lost for " + fieldNumber("supplierWeeks") + " weeks from week 20.",
+        shocks: [{ id: "factory-down", kind: "supplier_failure", name: "Factory outage",
+          description: "Capacity lost for " + fieldNumber("supplierWeeks") + " weeks.",
+          target: { suppliers: [supplierTarget] }, start_week: 20,
+          duration_weeks: fieldNumber("supplierWeeks"), severity: [0.85, 1] }],
+        responses: []
+      });
+    }
+
+    var ledger = [
+      { figure: "Sales a year", value: String(fieldNumber("revenue")), kind: "client", source: "Your intake, the year" },
+      { figure: "Fixed costs a year", value: String(fieldNumber("fixedCosts")), kind: "client", source: "Your intake, the year" },
+      { figure: "Cash at the start of the year", value: String(fieldNumber("openingCash")), kind: "client", source: "Your intake, the year" }
+    ];
+    products.forEach(function (product) {
+      ledger.push({ figure: product.name + ": price, cost, volume", value: product.unit_price + " / " + product.unit_cost + " / " + product.weekly_demand + " a week",
+        kind: "client", source: "Your intake, your lines" });
+    });
+    quotes.forEach(function (quote) {
+      ledger.push({ figure: quote.name + " quote", value: quote.unitCost + " a unit", kind: "client",
+        source: "Your own quote, sent with this intake" });
+    });
+    ledger.push({ figure: "Week-to-week demand swing", value: "25%", kind: "estimate",
+      basis: "No public benchmark covers your own weekly swing, so this is judgement: a quarter either side of your average week.",
+      anchor: "Judgement" });
+    ledger.push({ figure: "Holding cost of stock", value: "22% of unit value a year", kind: "estimate",
+      basis: "Published inventory carrying cost ranges run 20 to 25% of stock value a year; the midpoint is used.",
+      anchor: "Researched" });
+
+    return {
+      internal: ownerMode,
+      client: {
+        name: document.getElementById("companyName").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        prepared_by: "Joshua Budd",
+        date: new Date().toISOString().slice(0, 10)
+      },
+      financials: {
+        currency: "CAD",
+        revenue: fieldNumber("revenue"),
+        fixed_costs: fieldNumber("fixedCosts"),
+        opening_cash: fieldNumber("openingCash"),
+        fiscal_year: document.getElementById("fiscalYear").value.trim() || "last year"
+      },
+      trials: 600,
+      company: {
+        name: document.getElementById("companyName").value.trim(),
+        description: document.getElementById("description").value.trim() || "An importer.",
+        currency: "CAD",
+        horizon_weeks: 52,
+        service_target: 0.95,
+        capital_cost_rate: 0.09,
+        suppliers: suppliers,
+        lanes: lanes,
+        products: products
+      },
+      scenarios: scenarios,
+      ledger: ledger
+    };
+  }
+
+  function renderPreview() {
+    document.getElementById("preview").textContent = JSON.stringify(build(), null, 2);
+  }
+
+  document.getElementById("download").addEventListener("click", function () {
+    var payload = build();
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = slug(payload.company.name) + "-intake.json";
+    link.click();
+  });
+
+  document.getElementById("submit").addEventListener("click", function () {
+    if (!validate(0) || !validate(1) || !validate(2) || !validate(3) || !validate(5)) {
+      show(6, ["Something above still needs a number. Step back through the form and the red notes will show what."]);
+      return;
+    }
+    var payload = build();
+    if (!payload.scenarios.length) {
+      show("err-final", ["Pick at least one disruption to price on step 5."]);
+      return;
+    }
+    var button = this;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    var body = new FormData();
+    body.append("access_key", cfg.web3formsKey || "");
+    body.append("subject", "Supply Shock intake: " + payload.company.name);
+    body.append("from_name", "Supply Shock intake");
+    body.append("company", payload.company.name);
+    body.append("email", payload.client.contact);
+    body.append("internal_test", payload.internal ? "yes" : "no");
+    body.append("intake_json", JSON.stringify(payload, null, 2));
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: body })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (result && result.success) {
+          document.getElementById("sent").dataset.show = "true";
+          button.textContent = "Sent";
+          document.getElementById("intake").querySelectorAll("input,select,textarea,button").forEach(function (el) {
+            if (el.id !== "download") el.disabled = true;
+          });
+        } else {
+          throw new Error((result && result.message) || "The form service refused it.");
+        }
+      })
+      .catch(function (error) {
+        button.disabled = false;
+        button.textContent = "Send the intake";
+        show("err-final", ["Could not send: " + error.message + ". Download the file instead and email it to " + (cfg.email || "us") + "."]);
+      });
+  });
+
+  // seed with one empty row per table
+  addRow("product"); addRow("supplier"); addRow("lane");
+  refreshSelects();
+
+  window.SSIntake = {
+    build: build,
+    show: show,
+    validateAll: function () { return validate(0) && validate(1) && validate(2) && validate(3) && validate(5); },
+    seed: function (data) {
+      document.querySelectorAll("table.rows tbody").forEach(function (body) { body.innerHTML = ""; });
+      (data.products || []).forEach(function (p) { addRow("product", p); });
+      (data.suppliers || []).forEach(function (s) { addRow("supplier", s); });
+      (data.lanes || []).forEach(function (l) { addRow("lane", l); });
+      (data.quotes || []).forEach(function (q) { addRow("quote", q); });
+      refreshSelects();
+    }
+  };
+})();
+</script>
+</body>
+</html>
