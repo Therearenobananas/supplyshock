@@ -373,9 +373,9 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     var supplierOptions = rows("#suppliers-table").map(function (tr) {
       return { id: slug(val(tr, "name")), name: val(tr, "name") || "factory" };
     });
-    fillSelect("tariffCountry", countries.map(function (c) { return { value: c, label: c }; }), "tariffCountry");
-    fillSelect("portLane", laneOptions.map(function (l) { return { value: l.id, label: l.name }; }), "portLane");
-    fillSelect("supplierTarget", supplierOptions.map(function (s) { return { value: s.id, label: s.name }; }), "supplierTarget");
+    fillSelect("tariffCountry", countries.map(function (c) { return { value: c, label: c }; }));
+    fillSelect("portLane", laneOptions.map(function (l) { return { value: l.id, label: l.name }; }));
+    fillSelect("supplierTarget", supplierOptions.map(function (s) { return { value: s.id, label: s.name }; }));
     rows("#quotes-table").forEach(function (tr) {
       var select = tr.querySelector('[data-field="product"]');
       var keep = select.value;
@@ -386,9 +386,9 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     });
   }
 
-  function fillSelect(id, options, previous) {
+  function fillSelect(id, options) {
     var select = document.getElementById(id);
-    var keep = select.value || previous;
+    var keep = select.value;
     select.innerHTML = options.map(function (option) {
       return '<option value="' + esc(option.value) + '">' + esc(option.label) + "</option>";
     }).join("");
