@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       <div class="row-actions"><button type="button" class="ghost" data-add="supplier">Add a factory</button></div>
       <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 0">Routes</h3>
       <table class="rows" id="lanes-table">
-        <thead><tr><th>Route</th><th>Mode</th><th>Transit (weeks)</th><th>Freight per unit</th><th>Capacity a week</th><th></th></tr></thead>
+        <thead><tr><th>Route</th><th>From</th><th>Mode</th><th>Transit (weeks)</th><th>Freight per unit</th><th>Capacity a week</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="row-actions"><button type="button" class="ghost" data-add="lane">Add a route</button></div>
@@ -308,6 +308,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       body = document.querySelector("#lanes-table tbody");
       html = [
         '<input data-field="name" placeholder="Haiphong to Vancouver" value="' + esc(data.name) + '">',
+        '<input data-field="country" placeholder="VN" size="3" value="' + esc(data.country) + '">',
         '<select data-field="mode"><option value="ocean">ocean</option><option value="road">road</option><option value="air">air</option></select>',
         '<input data-field="transit" inputmode="numeric" value="' + num(data.transit) + '">',
         '<input data-field="freight" inputmode="numeric" value="' + num(data.freight) + '">',
@@ -425,6 +426,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       rows("#lanes-table").forEach(function (tr, index) {
         if (!val(tr, "name")) problems.push("Route " + (index + 1) + " needs a name.");
         if (!n(tr, "transit")) problems.push("Route " + (index + 1) + " needs a transit time.");
+        if (!val(tr, "country")) problems.push("Route " + (index + 1) + " needs the country it ships from.");
       });
       show("err-network", problems);
     }
@@ -481,7 +483,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       lanes[id] = {
         name: val(tr, "name"),
         mode: val(tr, "mode") || "ocean",
-        origin_country: val(tr, "country") || "",
+        origin_country: (val(tr, "country") || "").toUpperCase(),
         transit_weeks: Math.max(1, Math.round(n(tr, "transit") || 4)),
         freight_per_unit: n(tr, "freight") || 0,
         weekly_capacity: Math.max(1, Math.round(n(tr, "capacity") || 500)),
@@ -498,7 +500,11 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
         if (!supplierId && val(srow, "country").toUpperCase() === country) supplierId = slug(val(srow, "name"));
       });
       var supplier = supplierId || Object.keys(suppliers)[0];
-      var lane = laneRows.length ? slug(val(laneRows[0], "name")) : Object.keys(lanes)[0];
+      var lane = null;
+      laneRows.forEach(function (lrow) {
+        if (!lane && val(lrow, "country").toUpperCase() === country) lane = slug(val(lrow, "name"));
+      });
+      if (!lane) lane = laneRows.length ? slug(val(laneRows[0], "name")) : Object.keys(lanes)[0];
       var weekly = n(tr, "weekly") || 1;
       var onHand = n(tr, "onHand") || Math.round(weekly * 12);
       products.push({
