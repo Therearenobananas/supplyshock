@@ -24,13 +24,13 @@ window.SITE_CONFIG = {
       name: "Shock Review",
       price: 1450,
       cadence: "one-off",
-      paymentLink: ""                        // paste the payment link here
+      paymentLink: "https://buy.stripe.com/eVq6oA4xhbip11ub1b1kA01"
     },
     monitor: {
       name: "Risk Monitor",
       price: 725,
       cadence: "per month",
-      paymentLink: ""                        // paste the payment link here
+      paymentLink: "https://buy.stripe.com/5kQbIU0h186d6lOglv1kA00"
     }
   }
 };
