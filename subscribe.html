@@ -77,7 +77,7 @@
           <div class="row total"><span>Due today</span><span id="summary-total">$1,450</span></div>
         </div>
         <div class="callout" style="margin-top:22px">
-          <p><strong>What happens after you pay.</strong> You land on a page with the intake workbook to download, a short guide to filling it in, and the address to send it back to. Five business days later you have the report.</p>
+          <p><strong>What happens after you pay.</strong> You land straight on the intake form and fill it in there: your lines, your factories, your freight, your year. It takes about ten minutes, you can save a copy as you go, and the report follows within five business days. Each month after that you get an updated one.</p>
         </div>
       </div>
 
@@ -88,7 +88,7 @@
 <div class="modal-back" id="modal">
   <div class="modal">
     <h3>Checkout opens shortly</h3>
-    <p>Card payment is being connected. To reserve a review today, reply to the email that brought you here and we will send a payment link and the intake workbook straight back.</p>
+    <p>Card payment is being connected. To reserve a review today, reply to the email that brought you here and we will send a payment link and the intake form straight back.</p>
     <button class="btn" type="button" id="modal-close">Close</button>
   </div>
 </div>
@@ -115,6 +115,11 @@
   var cfg = window.SITE_CONFIG;
   var planSelect = document.getElementById("plan");
   var params = new URLSearchParams(window.location.search);
+  // Owner test path: ?owner=1 goes straight to the intake, no payment.
+  if (params.has("owner")) {
+    window.location.replace("intake.html?owner=1");
+    return;
+  }
   if (params.get("plan") && cfg.plans[params.get("plan")]) {
     planSelect.value = params.get("plan");
   }
@@ -142,6 +147,9 @@
       document.getElementById("modal").classList.add("open");
       return;
     }
+    // The payment link is configured in Stripe to send the buyer back to
+    // intake.html after payment, so the funnel is pay then fill, with nothing
+    // in between. Set that redirect on the payment link itself, not here.
     var url = plan.paymentLink;
     if (email) {
       url += (url.indexOf("?") === -1 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(email);
