@@ -119,7 +119,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       <h2>2. Your lines</h2>
       <p class="hint">One row per product you import. Price and cost are per unit, in the currency you sell in.</p>
       <table class="rows" id="products-table">
-        <thead><tr><th>Product</th><th>Made in</th><th>Units a week</th><th>Price</th><th>Unit cost</th><th>Stock held (units)</th><th></th></tr></thead>
+        <thead><tr><th>Product</th><th>Made in</th><th>Factory</th><th>Units a week</th><th>Price</th><th>Unit cost</th><th>Stock held (units)</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="row-actions"><button type="button" class="ghost" data-add="product">Add another line</button></div>
@@ -290,6 +290,7 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       html = [
         '<input data-field="name" placeholder="Halden 3-Seat Sofa" value="' + esc(data.name) + '">',
         '<input data-field="country" placeholder="VN" size="3" value="' + esc(data.country) + '">',
+        '<select data-field="supplier"></select>',
         '<input data-field="weekly" inputmode="numeric" value="' + num(data.weekly) + '">',
         '<input data-field="price" inputmode="numeric" value="' + num(data.price) + '">',
         '<input data-field="cost" inputmode="numeric" value="' + num(data.cost) + '">',
@@ -372,11 +373,26 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
       return { id: slug(val(tr, "name")), name: val(tr, "name") || "route" };
     });
     var supplierOptions = rows("#suppliers-table").map(function (tr) {
-      return { id: slug(val(tr, "name")), name: val(tr, "name") || "factory" };
+      return { id: slug(val(tr, "name")), name: val(tr, "name") || "factory",
+               country: val(tr, "country").toUpperCase() };
     });
     fillSelect("tariffCountry", countries.map(function (c) { return { value: c, label: c }; }));
     fillSelect("portLane", laneOptions.map(function (l) { return { value: l.id, label: l.name }; }));
     fillSelect("supplierTarget", supplierOptions.map(function (s) { return { value: s.id, label: s.name }; }));
+    rows("#products-table").forEach(function (tr) {
+      var select = tr.querySelector('[data-field="supplier"]');
+      if (!select) return;
+      var keep = select.value;
+      select.innerHTML = supplierOptions.map(function (option) {
+        return '<option value="' + esc(option.id) + '">' + esc(option.name) + "</option>";
+      }).join("");
+      if (keep) select.value = keep;
+      if (!select.value && supplierOptions.length) {
+        var country = val(tr, "country").toUpperCase();
+        var match = supplierOptions.filter(function (option) { return option.country === country; })[0];
+        select.value = (match || supplierOptions[0]).id;
+      }
+    });
     rows("#quotes-table").forEach(function (tr) {
       var select = tr.querySelector('[data-field="product"]');
       var keep = select.value;
@@ -495,11 +511,13 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     productRows.forEach(function (tr) {
       var name = val(tr, "name");
       var country = val(tr, "country").toUpperCase();
-      var supplierId = null;
-      supplierRows.forEach(function (srow) {
-        if (!supplierId && val(srow, "country").toUpperCase() === country) supplierId = slug(val(srow, "name"));
-      });
-      var supplier = supplierId || Object.keys(suppliers)[0];
+      var supplier = val(tr, "supplier");
+      if (!supplier) {
+        supplierRows.forEach(function (srow) {
+          if (!supplier && val(srow, "country").toUpperCase() === country) supplier = slug(val(srow, "name"));
+        });
+      }
+      if (!supplier) supplier = Object.keys(suppliers)[0];
       var lane = null;
       laneRows.forEach(function (lrow) {
         if (!lane && val(lrow, "country").toUpperCase() === country) lane = slug(val(lrow, "name"));
