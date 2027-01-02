@@ -4,6 +4,11 @@
 // plan below. A Stripe Payment Link looks like https://buy.stripe.com/xxxxxxxx.
 // Leave a plan empty and its button shows the "checkout opening soon" message
 // instead of a dead link.
+//
+// On each payment link, set the after-payment redirect to
+//   https://therearenobananas.github.io/supplyshock/intake.html
+// so a buyer lands on the intake form the moment they have paid. Nothing else
+// has to be wired for the funnel to work.
 window.SITE_CONFIG = {
   brand: "Supply Shock",
   owner: "Joshua Budd",
