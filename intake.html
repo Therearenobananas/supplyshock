@@ -327,6 +327,8 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     }
     var tr = document.createElement("tr");
     html.forEach(function (inner) { tr.appendChild(cell(inner)); });
+    var picker = tr.querySelector('[data-field="supplier"]');
+    if (picker) picker.addEventListener("change", function () { picker.dataset.touched = "1"; });
     var remove = cell('<button type="button" class="ghost" aria-label="Remove this row">Remove</button>');
     remove.querySelector("button").addEventListener("click", function () {
       tr.remove();
@@ -382,16 +384,18 @@ footer{border-top:1px solid var(--line);padding:24px 28px;color:var(--muted);fon
     rows("#products-table").forEach(function (tr) {
       var select = tr.querySelector('[data-field="supplier"]');
       if (!select) return;
-      var keep = select.value;
+      var chosen = select.dataset.touched === "1" ? select.value : "";
       select.innerHTML = supplierOptions.map(function (option) {
         return '<option value="' + esc(option.id) + '">' + esc(option.name) + "</option>";
       }).join("");
-      if (keep) select.value = keep;
-      if (!select.value && supplierOptions.length) {
-        var country = val(tr, "country").toUpperCase();
-        var match = supplierOptions.filter(function (option) { return option.country === country; })[0];
-        select.value = (match || supplierOptions[0]).id;
+      if (chosen && supplierOptions.some(function (option) { return option.id === chosen; })) {
+        select.value = chosen;
+        return;
       }
+      if (!supplierOptions.length) return;
+      var country = val(tr, "country").toUpperCase();
+      var match = supplierOptions.filter(function (option) { return option.country === country; })[0];
+      select.value = (match || supplierOptions[0]).id;
     });
     rows("#quotes-table").forEach(function (tr) {
       var select = tr.querySelector('[data-field="product"]');
